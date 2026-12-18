@@ -52,6 +52,7 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path: c.path, name
       {copy?.tips && copy.tips.length > 0 && (
         <section class="tips" aria-labelledby="tips-title">
           <h2 class="t-h2" id="tips-title">{copy.tipsTitle ?? `Designing a great ${seo.keyword}`}</h2>
+          {copy.introMore && <p class="lead">{copy.introMore}</p>}
           <ol>
             {copy.tips.map((t) => (
               <li>
@@ -90,5 +91,7 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path: c.path, name
   .tips li::before { content: counter(tip, decimal-leading-zero); font-size: 0.8125rem; color: var(--ink-4); font-variant-numeric: tabular-nums; }
   .tips h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
   .tips p { color: var(--ink-3); line-height: 1.6; }
-  .related { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .tips .lead { margin-top: 12px; max-width: 68ch; }
+  .related { display: grid; gap: 28px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .related { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; } }
 </style>

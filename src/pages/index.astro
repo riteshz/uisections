@@ -39,7 +39,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
     <SectionGrid items={first} id="explore" label="Website sections, newest first" />
 
     <div class="more-wrap">
-      <button type="button" class="btn btn-secondary" data-more>Show more sections</button>
+      <button type="button" class="btn btn-secondary" data-more><span data-more-label aria-live="polite">Show more sections</span></button>
     </div>
   </div>
 
@@ -63,15 +63,20 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
   .active-chips :global(button) {
     display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 9px 0 13px;
     border-radius: var(--r-btn-sm); corner-shape: squircle; background: var(--ink); color: #fff;
-    font-size: 0.8125rem; font-weight: 550; cursor: pointer; transition: scale 0.2s var(--ease-spring);
+    font-size: 0.8125rem; font-weight: 550; cursor: pointer; transition: scale 0.16s var(--ease-out-expo);
   }
-  .active-chips :global(button:active) { scale: 0.96; }
+  .active-chips :global(button:active) { scale: var(--press); }
   .active-chips :global(svg) { opacity: 0.7; }
   .active-count { font-size: 0.875rem; color: var(--ink-4); }
   .active-clear { font-size: 0.875rem; font-weight: 550; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 
   .more-wrap { display: flex; justify-content: center; margin-top: 36px; }
   .more-wrap [hidden] { display: none; }
+  .more-wrap [aria-busy='true'] { cursor: progress; }
+  @media (prefers-reduced-motion: no-preference) {
+    .more-wrap .is-waiting { animation: more-pulse 0.9s ease-in-out infinite alternate; }
+  }
+  @keyframes more-pulse { to { opacity: 0.4; } }
   .block { margin-top: clamp(64px, 2rem + 4vw, 120px); }
 </style>
 
@@ -95,7 +100,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
     const go = (url: string) => { history.pushState(null, '', url); apply(); };
 
     async function apply() {
-      applied = location.search;
+      const search = (applied = location.search);
       const sel = readSelection(new URLSearchParams(location.search));
       if (!selectionSize(sel)) {
         if (list) {
@@ -110,7 +115,14 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
         changed();
         return;
       }
-      const data = await loadExplore();
+      const data = await loadExplore().catch(() => null);
+      if (search !== location.search) return; // the filters changed while this loaded
+      if (!data) {
+        chips.replaceChildren();
+        count.textContent = 'This filter didn’t load. Reload the page to try again.';
+        active!.hidden = false;
+        return;
+      }
       const types = new Map(data.facets.type.map((t) => [t.id, t.label]));
       list = data.sections.filter(matcher(data, sel));
       grid!.replaceChildren(...list.slice(0, PAGE).map((r) => cardElement(data, r, types)));
@@ -146,9 +158,27 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
       changed();
     }
 
+    const moreLabel = more.querySelector<HTMLElement>('[data-more-label]')!;
+    const moreText = moreLabel.textContent;
     more.addEventListener('click', async () => {
-      more.disabled = true;
-      const data = await loadExplore();
+      if (more.ariaBusy === 'true') return;
+      more.ariaBusy = 'true';
+      more.style.minWidth = `${more.offsetWidth}px`; // the button keeps its size as the words change
+      // Only a wait long enough to notice gets a loading state.
+      const waiting = window.setTimeout(() => {
+        moreLabel.textContent = 'Loading…';
+        moreLabel.classList.add('is-waiting');
+      }, 150);
+      const data = await loadExplore().catch(() => null);
+      clearTimeout(waiting);
+      moreLabel.classList.remove('is-waiting');
+      more.ariaBusy = null;
+      if (!data) {
+        moreLabel.textContent = 'Didn’t load. Try again';
+        return;
+      }
+      moreLabel.textContent = moreText;
+      more.style.minWidth = '';
       const types = new Map(data.facets.type.map((t) => [t.id, t.label]));
       const source = list ?? data.sections;
       const next = source.slice(shown, shown + PAGE).map((r) => cardElement(data, r, types));
@@ -156,7 +186,6 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
       shown += next.length;
       relayout(grid);
       more.hidden = shown >= source.length;
-      more.disabled = false;
     });
     active.querySelector('[data-active-clear]')!.addEventListener('click', (e) => { e.preventDefault(); go('/'); });
     document.addEventListener('explore:apply', () => { apply(); window.scrollTo({ top: 0 }); });

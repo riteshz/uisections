@@ -11,7 +11,7 @@ const year = new Date(totals.updated).getFullYear();
   <div class="container-wide inner">
     <div class="intro">
       <a class="brand" href="/"><Logo size={30} class="mark" /><span>UI Sections</span></a>
-      <p>{totals.sections.toLocaleString('en-US')} real website sections from {totals.companies} companies, organised by section type and style.</p>
+      <p>{totals.sections.toLocaleString('en-US')} real website sections from {totals.companies} companies, organized by section type and style.</p>
     </div>
     <nav class="cols" aria-label="Footer">
       <div>
@@ -51,12 +51,13 @@ const year = new Date(totals.updated).getFullYear();
     position: relative;
     z-index: 0;
     margin-top: -32px;
-    padding: clamp(96px, 4rem + 5vw, 136px) 0 calc(32px + env(safe-area-inset-bottom));
+    /* The bottom leaves room for the floating search bar, so it never covers the last line. */
+    padding: clamp(96px, 4rem + 5vw, 136px) 0 calc(96px + env(safe-area-inset-bottom));
     background: var(--night);
     color: rgb(255 255 255 / 0.62);
     font-size: 0.875rem;
   }
-  @media (min-width: 900px) and (min-height: 720px) {
+  @media (min-width: 900px) and (min-height: 760px) {
     /* Sticky reveal: the white sheet scrolls away to uncover the footer. */
     .site-footer { position: sticky; bottom: 0; }
   }
@@ -72,7 +73,7 @@ const year = new Date(totals.updated).getFullYear();
   ul { display: grid; gap: 2px; }
   li a { display: inline-block; padding-block: 5px; }
   a { color: rgb(255 255 255 / 0.86); transition: color 0.15s, opacity 0.15s; }
-  a:hover { color: #fff; }
+  @media (hover: hover) { a:hover { color: #fff; } }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: clamp(48px, 2rem + 3vw, 72px); padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.8125rem; color: rgb(255 255 255 / 0.6); }
   .legal a { display: inline-block; padding-block: 6px; color: rgb(255 255 255 / 0.6); }
 </style>

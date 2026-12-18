@@ -108,6 +108,19 @@ const ld = jsonld ? JSON.stringify(jsonld).replace(/</g, '\\u003c') : null;
 </html>
 
 <script>
+  // An open dialog hides the page's scrollbar; the body keeps its width free (see Lightbox.astro).
+  const root = document.documentElement;
+  const measure = () => {
+    if (!document.querySelector('dialog[open]')) root.style.setProperty('--scrollbar', `${innerWidth - root.clientWidth}px`);
+  };
+  new ResizeObserver(measure).observe(root);
+  measure();
+
+  // Phones get placeholders short enough to fit.
+  if (matchMedia('(max-width: 640px)').matches) {
+    for (const input of document.querySelectorAll<HTMLInputElement>('input[data-short]')) input.placeholder = input.dataset.short!;
+  }
+
   // Re-run the masonry layout when a grid's width changes.
   const widths = new WeakMap<Element, number>();
   const masonry = (window as unknown as { uiMasonry?: (g: Element) => void }).uiMasonry;

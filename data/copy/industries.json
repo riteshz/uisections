@@ -1,6 +1,7 @@
 {
   "ai": {
-    "intro": "Most AI products promise the same thing, so the page has to show what this one does differently. Visitors want to see real inputs and outputs, know where the model runs and what happens to their data, and understand what the product cannot do. Good AI website design replaces glowing gradients and vague claims with live demos, concrete use cases, and plain answers about accuracy, privacy, and cost.",
+    "intro": "Most AI products promise the same thing, so the page has to show what this one does differently. Visitors want to see real inputs and outputs, know where the model runs and what happens to their data, and understand what the product cannot do.",
+    "introMore": "Good AI website design replaces glowing gradients and vague claims with live demos, concrete use cases, and plain answers about accuracy, privacy, and cost.",
     "tipsTitle": "How to design an AI website",
     "tips": [
       {
@@ -22,7 +23,8 @@
     ]
   },
   "developer-tools": {
-    "intro": "Engineers judge a product by its docs, its code, and how fast they can try it. Marketing language gets skimmed, and anything that hides the API behind a sales form loses trust. Strong developer tools website design puts a working code sample near the top, shows the install command, and links to docs, pricing, and status without friction. It reads like it was written by someone who ships software.",
+    "intro": "Engineers judge a product by its docs, its code, and how fast they can try it. Marketing language gets skimmed, and anything that hides the API behind a sales form loses trust.",
+    "introMore": "Strong developer tools website design puts a working code sample near the top, shows the install command, and links to docs, pricing, and status without friction. It reads like it was written by someone who ships software.",
     "tipsTitle": "How to design a developer tools website",
     "tips": [
       {
@@ -44,7 +46,8 @@
     ]
   },
   "fintech": {
-    "intro": "Software that touches money has to earn more trust than almost anything else a company buys. Visitors want to know who holds the funds, which licenses and partner banks stand behind the product, and what happens when something goes wrong. Good fintech website design pairs clear product visuals with plain explanations of fees, security, and compliance. Calm layouts, precise numbers, and restrained color read as more credible than bold promises.",
+    "intro": "Software that touches money has to earn more trust than almost anything else a company buys. Visitors want to know who holds the funds, which licenses and partner banks stand behind the product, and what happens when something goes wrong.",
+    "introMore": "Good fintech website design pairs clear product visuals with plain explanations of fees, security, and compliance. Calm layouts, precise numbers, and restrained color read as more credible than bold promises.",
     "tipsTitle": "How to design a fintech website",
     "tips": [
       {
@@ -66,7 +69,8 @@
     ]
   },
   "crypto": {
-    "intro": "Crypto audiences have seen plenty of polished sites behind failed projects, so they look for substance first. A credible page explains what the protocol or product actually does, who has audited it, and where custody sits. Strong crypto website design keeps the visual energy the space expects while making room for the details that matter: fees, supported chains, security reviews, and usage data people can verify.",
+    "intro": "Crypto audiences have seen plenty of polished sites behind failed projects, so they look for substance first. A credible page explains what the protocol or product actually does, who has audited it, and where custody sits.",
+    "introMore": "Strong crypto website design keeps the visual energy the space expects while making room for the details that matter: fees, supported chains, security reviews, and usage data people can verify.",
     "tipsTitle": "How to design a crypto website",
     "tips": [
       {
@@ -88,7 +92,8 @@
     ]
   },
   "sales-marketing": {
-    "intro": "Marketers and sales leaders spot weak copy faster than most buyers, because writing it is part of their job. The page has to prove that the product moves a number they already report on: pipeline, reply rates, conversion, or cost per lead. Effective sales & marketing website design leads with outcomes, shows the workflow inside the tools the team already uses, and makes integrations easy to scan.",
+    "intro": "Marketers and sales leaders spot weak copy faster than most buyers, because writing it is part of their job. The page has to prove that the product moves a number they already report on: pipeline, reply rates, conversion, or cost per lead.",
+    "introMore": "Effective sales & marketing website design leads with outcomes, shows the workflow inside the tools the team already uses, and makes integrations easy to scan.",
     "tipsTitle": "How to design a sales and marketing website",
     "tips": [
       {
@@ -110,7 +115,8 @@
     ]
   },
   "productivity": {
-    "intro": "Productivity tools compete with habits as much as with other products. People already have a way to take notes, plan work, or run meetings, so the page has to show why switching is worth the effort. Good productivity website design places the product inside a realistic workday, keeps the interface front and center, and makes moving over from old tools sound easy rather than risky.",
+    "intro": "Productivity tools compete with habits as much as with other products. People already have a way to take notes, plan work, or run meetings, so the page has to show why switching is worth the effort.",
+    "introMore": "Good productivity website design places the product inside a realistic workday, keeps the interface front and center, and makes moving over from old tools sound easy rather than risky.",
     "tipsTitle": "How to design a productivity website",
     "tips": [
       {
@@ -132,7 +138,8 @@
     ]
   },
   "data-analytics": {
-    "intro": "Data products are hard to show because their value lives in the questions they answer. Buyers want to see the dashboards, queries, or pipelines they would actually build, and they want to know how the tool fits their existing stack. Clear data & analytics website design uses charts with believable data, explains where data flows, and speaks to both the analysts who use the tool and the engineers who run it.",
+    "intro": "Data products are hard to show because their value lives in the questions they answer. Buyers want to see the dashboards, queries, or pipelines they would actually build, and they want to know how the tool fits their existing stack.",
+    "introMore": "Clear data & analytics website design uses charts with believable data, explains where data flows, and speaks to both the analysts who use the tool and the engineers who run it.",
     "tipsTitle": "How to design a data and analytics website",
     "tips": [
       {
@@ -154,7 +161,8 @@
     ]
   },
   "cybersecurity": {
-    "intro": "Security buyers are skeptical by profession. They have heard every claim about stopping all threats, so they look for specifics: what the product detects, how it fits their stack, and how much noise it adds to the team's day. Credible cybersecurity website design avoids hooded hackers and glowing padlocks. It shows real alerts, clear coverage, and the certifications the company holds itself.",
+    "intro": "Security buyers are skeptical by profession. They have heard every claim about stopping all threats, so they look for specifics: what the product detects, how it fits their stack, and how much noise it adds to the team's day.",
+    "introMore": "Credible cybersecurity website design avoids hooded hackers and glowing padlocks. It shows real alerts, clear coverage, and the certifications the company holds itself.",
     "tipsTitle": "How to design a cybersecurity website",
     "tips": [
       {
@@ -176,7 +184,8 @@
     ]
   },
   "hr": {
-    "intro": "People software has two audiences: the HR or talent team that buys it and the employees or candidates who use it. Both care about fairness, privacy, and time saved. Effective HR & recruiting website design shows the product from each side, uses warm but realistic imagery of actual workplaces, and handles compliance topics like payroll accuracy and data protection in calm, specific language.",
+    "intro": "People software has two audiences: the HR or talent team that buys it and the employees or candidates who use it. Both care about fairness, privacy, and time saved.",
+    "introMore": "Effective HR & recruiting website design shows the product from each side, uses warm but realistic imagery of actual workplaces, and handles compliance topics like payroll accuracy and data protection in calm, specific language.",
     "tipsTitle": "How to design an HR and recruiting website",
     "tips": [
       {
@@ -198,7 +207,8 @@
     ]
   },
   "customer-support": {
-    "intro": "Support software is judged on two outcomes: faster answers for customers and less strain on the team. Buyers want to see the agent workspace, how automation hands off to people, and what happens to quality as volume grows. Clear customer support website design shows real conversations, makes resolution and satisfaction metrics concrete, and is honest about where AI helps and where a human still steps in.",
+    "intro": "Support software is judged on two outcomes: faster answers for customers and less strain on the team. Buyers want to see the agent workspace, how automation hands off to people, and what happens to quality as volume grows.",
+    "introMore": "Clear customer support website design shows real conversations, makes resolution and satisfaction metrics concrete, and is honest about where AI helps and where a human still steps in.",
     "tipsTitle": "How to design a customer support website",
     "tips": [
       {
@@ -220,7 +230,8 @@
     ]
   },
   "ecommerce": {
-    "intro": "Selling online means making products feel real through a screen. That applies to consumer brands and to the tools merchants use to run their stores. Brands need photography, clear pricing, and easy returns. Merchant tools need to prove they lift conversion or order value and work with the platform already in place. Strong e-commerce website design treats the shopping experience itself as the main proof.",
+    "intro": "Selling online means making products feel real through a screen. That applies to consumer brands and to the tools merchants use to run their stores.",
+    "introMore": "Brands need photography, clear pricing, and easy returns. Merchant tools need to prove they lift conversion or order value and work with the platform already in place. Strong e-commerce website design treats the shopping experience itself as the main proof.",
     "tipsTitle": "How to design an e-commerce website",
     "tips": [
       {
@@ -242,7 +253,8 @@
     ]
   },
   "design-tools": {
-    "intro": "A design tool's own website is its first demo. Designers judge it the way they judge a portfolio, so craft, typography, and motion all count. Visitors also want to see the canvas in use, what gets exported, and how the tool fits into a team's handoff. Good website design for a design tool shows real work made with the product and lets interaction carry the message wherever copy would slow it down.",
+    "intro": "A design tool's own website is its first demo. Designers judge it the way they judge a portfolio, so craft, typography, and motion all count.",
+    "introMore": "Visitors want to see the canvas in use, what gets exported, and how the tool fits into a team's handoff. Good website design for a design tool shows real work made with the product and lets interaction carry the message wherever copy would slow it down.",
     "tipsTitle": "How to design a website for a design tool",
     "tips": [
       {
@@ -264,7 +276,8 @@
     ]
   },
   "legal": {
-    "intro": "Lawyers read carefully and distrust overstatement, and that shapes everything on the page. Buyers want to know exactly what the software does to a contract or a research question, how accurate it is, and who is responsible for the result. Effective legal tech website design uses precise language, shows real clauses and redlines, and treats confidentiality and privilege as main topics rather than footnotes.",
+    "intro": "Lawyers read carefully and distrust overstatement, and that shapes everything on the page. Buyers want to know exactly what the software does to a contract or a research question, how accurate it is, and who is responsible for the result.",
+    "introMore": "Effective legal tech website design uses precise language, shows real clauses and redlines, and treats confidentiality and privilege as main topics rather than footnotes.",
     "tipsTitle": "How to design a legal tech website",
     "tips": [
       {
@@ -286,7 +299,8 @@
     ]
   },
   "healthcare": {
-    "intro": "Healthcare websites speak to patients, clinicians, and administrators at once, and each group needs a different kind of reassurance. Patients want clarity and warmth. Clinicians want evidence. Buyers want compliance and proof that the product fits existing systems. Good healthcare website design separates these paths, uses accessible type and color, and backs each health claim with sources, clearances, or study results instead of vague promises.",
+    "intro": "Healthcare websites speak to patients, clinicians, and administrators at once, and each group needs a different kind of reassurance. Patients want clarity and warmth, clinicians want evidence, and buyers want compliance and proof that the product fits existing systems.",
+    "introMore": "Good healthcare website design gives patients, clinicians, and buyers separate paths, uses accessible type and color, and backs each health claim with sources, clearances, or study results instead of vague promises.",
     "tipsTitle": "How to design a healthcare website",
     "tips": [
       {
@@ -308,7 +322,8 @@
     ]
   },
   "agencies": {
-    "intro": "For an agency or a freelancer, the website is the work sample, so its design carries more weight than its copy. Prospective clients want to see projects like their own, understand the process and who they would work with, and get a sense of cost before reaching out. Strong agency & portfolio website design lets case studies lead, shows results next to visuals, and makes the next step simple.",
+    "intro": "For an agency or a freelancer, the website is the work sample, so its design carries more weight than its copy. Prospective clients want to see projects like their own, understand the process and who they would work with, and get a sense of cost before reaching out.",
+    "introMore": "Strong agency & portfolio website design lets case studies lead, shows results next to visuals, and makes the next step simple.",
     "tipsTitle": "How to design an agency or portfolio website",
     "tips": [
       {
@@ -330,7 +345,8 @@
     ]
   },
   "logistics": {
-    "intro": "Delays cost real money in logistics, so buyers want reliability shown, not promised. A useful page explains the network, coverage, and visibility the product provides, and how it connects to the systems a shipper, fleet operator, or traveler already relies on. Clear logistics website design uses maps, tracking views, and operational metrics to make a business full of moving parts easy to understand at a glance.",
+    "intro": "Delays cost real money in logistics, so buyers want reliability shown, not promised. A useful page explains the network, coverage, and visibility the product provides, and how it connects to the systems a shipper, fleet operator, or traveler already relies on.",
+    "introMore": "Clear logistics website design uses maps, tracking views, and operational metrics to make a business full of moving parts easy to understand at a glance.",
     "tipsTitle": "How to design a logistics website",
     "tips": [
       {
@@ -352,7 +368,8 @@
     ]
   },
   "education": {
-    "intro": "Learning products serve students, teachers, and often a separate buyer such as a school, an employer, or a parent. Each wants proof that learning actually happens. Good education website design shows the learning experience itself, from lessons to progress tracking, presents outcomes in concrete terms, and keeps the tone encouraging without talking down to anyone. Clear pricing and course structure matter as much as any illustration.",
+    "intro": "Learning products serve students, teachers, and often a separate buyer such as a school, an employer, or a parent. Each wants proof that learning actually happens.",
+    "introMore": "Good education website design shows the learning experience itself, from lessons to progress tracking, presents outcomes in concrete terms, and keeps the tone encouraging without talking down to anyone. Clear pricing and course structure matter as much as any illustration.",
     "tipsTitle": "How to design an education website",
     "tips": [
       {

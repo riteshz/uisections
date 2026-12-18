@@ -16,9 +16,9 @@ const crumbs = [
 const h1 = 'About UI Sections';
 const title = 'About UI Sections — a library of real website sections';
 const description =
-  'How UI Sections collects and organises real website sections — heroes, pricing, features, footers and more — by section type, style, industry and company.';
+  'How UI Sections collects and organizes real website sections — heroes, pricing, features, footers and more — by section type, style, industry and company.';
 const intro =
-  'UI Sections is a library of real website sections — heroes, features, pricing, testimonials, footers and the rest — captured from live sites and organised so you can compare how teams design each part of a page.';
+  'UI Sections is a library of real website sections — heroes, features, pricing, testimonials, footers and the rest — captured from live sites and organized so you can compare how teams design each part of a page.';
 
 const updated = new Date(totals.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const stats = [
@@ -53,7 +53,7 @@ const jsonld = graph(
 );
 ---
 <BaseLayout title={title} description={description} path={path} jsonld={jsonld}>
-  <div class="container">
+  <div class="container-wide">
     <PageIntro crumbs={crumbs} title={h1} intro={intro} />
 
     <dl class="stats enter enter-4">
@@ -82,7 +82,7 @@ const jsonld = graph(
         <h2 class="t-h2" id="how-collected">How sections are collected</h2>
         <div class="body">
           <p>Every image is a screenshot of a live, public website — no mockups, templates or redesigns. Each one shows a single section of a page, captured at desktop width.</p>
-          <p>Each section is then organised four ways: by <a href="/categories/">section type</a> (what the section does), by <a href="/tags/">style</a> (how it looks), by <a href="/industries/">industry</a> (the market the company serves) and by <a href="/companies/">company</a> (every section from the same site, together).</p>
+          <p>Each section is then organized four ways: by <a href="/categories/">section type</a> (what the section does), by <a href="/tags/">style</a> (how it looks), by <a href="/industries/">industry</a> (the market the company serves) and by <a href="/companies/">company</a> (every section from the same site, together).</p>
           <p>Tagging is AI-assisted. A model labels each screenshot against a written definition for every section type and style, and a person reviews the results before they’re published. A section type or style only gets its own page once there are enough examples to be useful.</p>
         </div>
       </section>
@@ -95,7 +95,7 @@ const jsonld = graph(
               <li>
                 <a class="way" href={w.href}>
                   <span class="way-icon"><Icon name={w.icon} size={18} /></span>
-                  <span class="way-title">{w.title}<Icon name="arrow-right" size={16} class="way-arrow" /></span>
+                  <span class="way-title">{w.title}<Icon name="arrow-right" size={16} class="way-arrow go-arrow" /></span>
                   <span class="way-body">{w.body}</span>
                 </a>
               </li>
@@ -132,20 +132,19 @@ const jsonld = graph(
   @media (min-width: 900px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; padding-block: 48px; } }
   .body { display: grid; gap: 16px; max-width: 680px; color: var(--ink-3); line-height: 1.6; }
   .body a:not(.btn):not(.way) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
-  .body a:not(.btn):not(.way):hover { text-decoration-color: currentColor; }
+  @media (hover: hover) { .body a:not(.btn):not(.way):hover { text-decoration-color: currentColor; } }
   .body .kbd { vertical-align: 1px; }
 
   .ways { display: grid; gap: 12px; margin-bottom: 8px; }
   @media (min-width: 640px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .way {
     display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px; border-radius: 20px;
-    background: var(--wash); color: var(--ink-3); line-height: 1.45; transition: background-color 0.3s var(--ease-out);
+    background: var(--wash); color: var(--ink-3); line-height: 1.45; transition: background-color 0.2s var(--ease-out), scale 0.16s var(--ease-out-expo);
   }
-  .way:hover { background: var(--wash-hover); }
-  .way:active { scale: 0.99; }
+  @media (hover: hover) { .way:hover { background: var(--wash-hover); } }
+  .way:active { scale: var(--press-card); }
   .way-icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 999px; background: #fff; color: var(--ink-2); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08); }
-  .way-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 580; color: var(--ink); transition: gap 0.2s var(--ease-spring); }
-  .way:hover .way-title { gap: 9px; }
+  .way-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 580; color: var(--ink); }
   .way-title :global(.way-arrow) { color: var(--ink-4); }
   .way-body { font-size: 0.875rem; }
 

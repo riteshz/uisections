@@ -27,7 +27,7 @@ const lc = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(
         same layout problem, or see how one company builds its landing page from hero to footer. Open any screenshot
         full size, then follow its links to similar designs.
       </p>
-      <a class="more" href="/about/">How the library is curated<Icon name="arrow-right" size={16} /></a>
+      <a class="more" href="/about/">How the library is curated<Icon name="arrow-right" size={16} class="go-arrow" /></a>
     </div>
   </div>
   <dl class="numbers">
@@ -46,9 +46,9 @@ const lc = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(
   .body { display: grid; gap: 14px; justify-items: start; max-width: 64ch; }
   .body p { color: var(--ink-3); font-size: 1.0625rem; line-height: 1.6; }
   .body p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
-  .body p a:hover { text-decoration-color: currentColor; }
-  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.9375rem; font-weight: 550; color: var(--ink-2); transition: color 0.15s, gap 0.2s var(--ease-spring); }
-  .more:hover { color: var(--ink); gap: 9px; }
+  @media (hover: hover) { .body p a:hover { text-decoration-color: currentColor; } }
+  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.9375rem; font-weight: 550; color: var(--ink-2); transition: color 0.15s; }
+  @media (hover: hover) { .more:hover { color: var(--ink); } }
   @media (min-width: 900px) {
     .copy { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
   }

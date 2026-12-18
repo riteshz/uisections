@@ -4,6 +4,8 @@ const files = import.meta.glob<{ default: Record<string, PageCopy> }>('../../dat
 
 export interface PageCopy {
   intro: string;
+  /** The rest of the intro: it opens the tips, below the screenshots. */
+  introMore?: string;
   tipsTitle?: string;
   tips?: { title: string; body: string }[];
 }

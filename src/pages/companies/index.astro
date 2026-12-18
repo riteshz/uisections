@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CompanyIndex from '../../components/CompanyIndex.astro';
-import { companies } from '../../lib/data';
+import { companies, totals } from '../../lib/data';
 import { fit, withBrand } from '../../lib/seo';
 import { breadcrumbNode, graph } from '../../lib/jsonld';
 import { SITE } from '../../lib/site';
@@ -26,6 +26,7 @@ const listed = companies
   );
 const n = listed.length;
 const sectionCount = listed.reduce((sum, c) => sum + c.count, 0);
+const single = totals.companies - n; // one section each: too few for a page
 const biggest = [...listed].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 3).map((c) => c.name);
 
 const h1 = 'Companies';
@@ -34,7 +35,7 @@ const description = fit(
   `See how ${n} SaaS and startup companies design their websites, A–Z — including ${biggest.join(', ')}. Browse their heroes, pricing, footers and more.`,
   160,
 );
-const intro = `${sectionCount.toLocaleString('en-US')} sections from ${n} product websites, listed A–Z. Open a company to see all of its sections in one place.`;
+const intro = `${sectionCount.toLocaleString('en-US')} sections from ${n} product websites, listed A–Z. Open a company to see all of its sections in one place.${single > 0 ? ` Another ${single} ${single === 1 ? 'company has' : 'companies have'} one section each, shown in Explore.` : ''}`;
 
 const pageUrl = absolute(path);
 const jsonld = graph(breadcrumbNode(crumbs), {

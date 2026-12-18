@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
-import { industryDefinitions, pagedIndustries, type Industry } from '../../lib/data';
+import { distinctCovers, industryDefinitions, pagedIndustries, type Industry } from '../../lib/data';
 import { fit, list, withBrand } from '../../lib/seo';
 import { breadcrumbNode, graph } from '../../lib/jsonld';
 import { SITE } from '../../lib/site';
@@ -16,6 +16,7 @@ const crumbs = [
 
 const byCount = (a: Industry, b: Industry) => b.companyCount - a.companyCount || b.count - a.count || a.label.localeCompare(b.label);
 const sorted = [...pagedIndustries].sort(byCount);
+const covers = distinctCovers(sorted);
 const n = sorted.length;
 const firstSentence = (text?: string) => (text ? text.split(/(?<=[.!?])\s+(?=[A-Z(])/)[0] : '');
 const lc = (s: string) => (/^[A-Z]{2,}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
@@ -52,8 +53,8 @@ const jsonld = graph(breadcrumbNode(crumbs), {
 
     <ul class="ind-grid enter-solid enter-4" aria-label="Industries">
       {sorted.map((ind, i) => (
-        <li class:list={['item', { later: i >= 4 }]}>
-          <CategoryCard href={ind.path} title={ind.label} count={ind.companyCount} noun={ind.companyCount === 1 ? 'company' : 'companies'} covers={ind.covers} eager={i < 4} />
+        <li class="item">
+          <CategoryCard href={ind.path} title={ind.label} count={ind.companyCount} noun={ind.companyCount === 1 ? 'company' : 'companies'} covers={covers.get(ind)!} eager={i < 4} />
         </li>
       ))}
     </ul>
@@ -95,12 +96,7 @@ const jsonld = graph(breadcrumbNode(crumbs), {
   .term { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .term h3 { font-size: 1rem; font-weight: 580; letter-spacing: -0.005em; }
   .term a { color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
-  .term a:hover { text-decoration-color: currentColor; }
+  @media (hover: hover) { .term a:hover { text-decoration-color: currentColor; } }
   .glossary p { max-width: 60ch; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .item.later { animation: wall-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    }
-  }
 </style>

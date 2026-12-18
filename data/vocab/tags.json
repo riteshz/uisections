@@ -15,7 +15,7 @@
     "label": "Gradient",
     "facet": "theme",
     "page": true,
-    "definition": "A visible colour gradient, mesh, aurora or glow covers at least 25% of the section background. Gradient buttons or gradient headline text alone do NOT count.",
+    "definition": "A visible color gradient, mesh, aurora or glow covers at least 25% of the section background. Gradient buttons or gradient headline text alone do NOT count.",
     "excludes": [
       "monochrome"
     ]
@@ -25,7 +25,7 @@
     "label": "Bold color",
     "facet": "theme",
     "page": true,
-    "definition": "A saturated, clearly non-neutral colour (bright blue, orange, lime, purple, deep green\u2026) fills at least ~30% of the area as background or large panels. Near-black, charcoal or navy dark backgrounds are dark-mode, not bold-color. Coloured buttons, logos, small accents or colourful product screenshots do NOT count.",
+    "definition": "A saturated, clearly non-neutral color (bright blue, orange, lime, purple, deep green\u2026) fills at least ~30% of the area as background or large panels. Near-black, charcoal or navy dark backgrounds are dark-mode, not bold-color. Colored buttons, logos, small accents or colorful product screenshots do NOT count.",
     "excludes": [
       "monochrome"
     ]
@@ -56,7 +56,7 @@
     "label": "Monochrome",
     "facet": "theme",
     "page": true,
-    "definition": "The whole palette is black, white and gray (light or dark); any accent colour covers less than ~5% of the area. A prominent colourful product screenshot or photo means NOT monochrome. Can be combined with dark-mode.",
+    "definition": "The whole palette is black, white and gray (light or dark); any accent color covers less than ~5% of the area. A prominent colorful product screenshot or photo means NOT monochrome. Can be combined with dark-mode.",
     "excludes": [
       "bold-color",
       "pastel",
@@ -98,7 +98,7 @@
     "label": "Centered",
     "facet": "layout",
     "page": false,
-    "definition": "A single centred column: headline, copy and CTA are centre-aligned.",
+    "definition": "A single centered column: headline, copy and CTA are center-aligned.",
     "excludes": [
       "split"
     ]
@@ -236,7 +236,7 @@
     "label": "Minimal",
     "facet": "treatment",
     "page": true,
-    "definition": "At most 2 colours besides neutrals, at least ~50% empty space, no decoration beyond the content itself.",
+    "definition": "At most 2 colors besides neutrals, at least ~50% empty space, no decoration beyond the content itself.",
     "excludes": []
   },
   {
@@ -260,7 +260,7 @@
     "label": "Gradient text",
     "facet": "type",
     "page": true,
-    "definition": "Headline words are filled with a colour gradient.",
+    "definition": "Headline words are filled with a color gradient.",
     "excludes": []
   }
 ]

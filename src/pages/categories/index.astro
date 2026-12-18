@@ -59,7 +59,7 @@ const jsonld = graph(breadcrumbNode(crumbs), {
 
     <ul class="cat-grid enter-solid enter-4" aria-label="Section types">
       {sorted.map((c, i) => (
-        <li class:list={['item', { later: i >= 4 }]}>
+        <li class="item">
           <CategoryCard href={c.path} title={c.plural} count={c.count} covers={c.covers} eager={i < 4} />
         </li>
       ))}
@@ -88,9 +88,10 @@ const jsonld = graph(breadcrumbNode(crumbs), {
 <style>
   .cat-grid {
     display: grid;
-    gap: 36px 20px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr));
+    gap: 28px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  @media (min-width: 720px) { .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; } }
   @media (min-width: 1100px) { .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
 
   .glossary { margin-top: clamp(64px, 3rem + 4vw, 120px); }
@@ -101,13 +102,7 @@ const jsonld = graph(breadcrumbNode(crumbs), {
   .term { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .term h3 { font-size: 1rem; font-weight: 580; letter-spacing: -0.005em; color: var(--ink-3); }
   .term a { color: var(--ink); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
-  .term a:hover { text-decoration-color: currentColor; }
+  @media (hover: hover) { .term a:hover { text-decoration-color: currentColor; } }
   .glossary p { max-width: 60ch; }
 
-  /* Cards below the first row rise as they scroll into view (bencho wall-rise). */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .item.later { animation: wall-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    }
-  }
 </style>

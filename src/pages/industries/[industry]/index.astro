@@ -7,7 +7,7 @@ import PatternsSummary from '../../../components/PatternsSummary.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
 import CategoryCard from '../../../components/CategoryCard.astro';
 import CompanyCard from '../../../components/CompanyCard.astro';
-import { categoryStats, getCompany, getSections, industryDefinitions, pagedIndustries, type Company, type Industry } from '../../../lib/data';
+import { categoryStats, distinctCovers, getCompany, getSections, industryDefinitions, pagedIndustries, type Company, type Industry } from '../../../lib/data';
 import { industrySeo, lower } from '../../../lib/seo';
 import { getIndustryCopy } from '../../../lib/copy';
 import { breadcrumbNode, collectionNode, graph } from '../../../lib/jsonld';
@@ -37,6 +37,8 @@ const related = pagedIndustries
   .sort((a, b) => b.shared - a.shared || b.x.companyCount - a.x.companyCount)
   .slice(0, 4)
   .map((r) => r.x);
+
+const relatedCovers = distinctCovers(related);
 
 const rule = industryDefinitions.get(ind.id)?.split(/(?<=[.!?:])\s+/)[0]?.replace(/:$/, '');
 const intro =
@@ -81,6 +83,7 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path: ind.path, na
       {copy?.tips && copy.tips.length > 0 && (
         <section class="tips" aria-labelledby="tips-title">
           <h2 class="t-h2" id="tips-title">{copy.tipsTitle ?? `Designing a ${name} website`}</h2>
+          {copy.introMore && <p class="lead">{copy.introMore}</p>}
           <ol>
             {copy.tips.map((tip) => (
               <li>
@@ -96,7 +99,7 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path: ind.path, na
         <section aria-labelledby="related-title">
           <SectionHeading title="Related industries" id="related-title" href="/industries/" linkLabel="All industries" />
           <div class="related">
-            {related.map((r) => <CategoryCard href={r.path} title={r.label} count={r.companyCount} noun="companies" covers={r.covers} />)}
+            {related.map((r) => <CategoryCard href={r.path} title={r.label} count={r.companyCount} noun="companies" covers={relatedCovers.get(r)!} />)}
           </div>
         </section>
       )}
@@ -116,6 +119,7 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path: ind.path, na
   .tips li::before { content: counter(tip, decimal-leading-zero); font-size: 0.8125rem; color: var(--ink-4); font-variant-numeric: tabular-nums; }
   .tips h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
   .tips p { color: var(--ink-3); line-height: 1.6; }
+  .tips .lead { margin-top: 12px; max-width: 68ch; }
   .related { display: grid; gap: 28px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 900px) { .related { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; } }
 </style>

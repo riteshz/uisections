@@ -40,7 +40,7 @@ import Icon from './Icon.astro';
     height: 50px;
     border-radius: 20px;
     corner-shape: squircle;
-    background: rgb(255 255 255 / 0.86);
+    background: rgb(255 255 255 / 0.96); /* nearly solid, so it stays white over dark screenshots */
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     backdrop-filter: blur(16px) saturate(160%);
     box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.08), 0 16px 40px -14px rgb(var(--ink-rgb) / 0.35);
@@ -62,8 +62,8 @@ import Icon from './Icon.astro';
   .fbar-search input::placeholder { color: var(--ink-4); }
   .fbar-search input:focus-visible { box-shadow: none; }
   .fbar-search input::-webkit-search-cancel-button { display: none; }
-  .fbar-filter { position: relative; gap: 8px; padding: 0 10px 0 16px; color: var(--ink); font-size: 0.9375rem; font-weight: 550; cursor: pointer; transition: scale 0.2s var(--ease-spring); }
-  .fbar-filter:active { scale: 0.96; }
+  .fbar-filter { position: relative; gap: 8px; padding: 0 10px 0 16px; color: var(--ink); font-size: 0.9375rem; font-weight: 550; cursor: pointer; transition: scale 0.16s var(--ease-out-expo); }
+  .fbar-filter:active { scale: var(--press); }
   .badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.6875rem; font-weight: 600; }
   .badge[hidden] { display: none; }
   .kbd { flex: none; }
@@ -73,11 +73,12 @@ import Icon from './Icon.astro';
     .fbar { bottom: max(14px, env(safe-area-inset-bottom)); padding: 0 12px; }
     .fbar-search { flex: 1; width: auto; max-width: none; border-radius: 18px; }
     .fbar-search input { font-size: 16px; }
-    .fbar-filter { width: 50px; padding: 0; justify-content: center; border-radius: 18px; background: var(--ink); color: #fff; }
+    .fbar-filter { width: 50px; padding: 0; justify-content: center; border-radius: 18px; background: var(--ink); color: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.24), 0 16px 40px -14px rgb(var(--ink-rgb) / 0.35); }
     .fbar-filter .label, .fbar-filter .kbd { display: none; }
     .fbar-filter .badge { position: absolute; top: -4px; right: -4px; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.12); }
   }
-  @media (max-width: 640px), (hover: none) { .fbar-search .kbd { display: none; } }
+  @media (max-width: 640px), (hover: none) { .fbar .kbd { display: none; } }
+  @media (hover: none) and (min-width: 641px) { .fbar-filter { padding-right: 16px; } }
   /* Keep the bar clear of open dialogs. */
   :global(html:has(dialog[open])) .fbar { visibility: hidden; }
 </style>
@@ -98,6 +99,5 @@ import Icon from './Icon.astro';
     // On touch screens a tap opens the full search straight away.
     input.addEventListener('click', () => { if (matchMedia('(pointer: coarse)').matches) open(); });
     // The long placeholder doesn't fit on phones.
-    if (matchMedia('(max-width: 640px)').matches && input.dataset.short) input.placeholder = input.dataset.short;
   }
 </script>

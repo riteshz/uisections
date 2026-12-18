@@ -11,7 +11,17 @@ export const FACETS: Facet[] = ['type', 'style', 'industry', 'company'];
 const MIN_RATIO = 0.3;
 
 let pending: Promise<ExploreData> | null = null;
-export const loadExplore = () => (pending ??= fetch('/explore.json').then((r) => r.json() as Promise<ExploreData>));
+/** Fetched once and shared; a failed load is forgotten, so the next call tries again. */
+export const loadExplore = () =>
+  (pending ??= fetch('/explore.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json() as Promise<ExploreData>;
+    })
+    .catch((e) => {
+      pending = null;
+      throw e;
+    }));
 
 export const emptySelection = (): Selection => ({ type: new Set(), style: new Set(), industry: new Set(), company: new Set() });
 export const selectionSize = (sel: Selection) => FACETS.reduce((n, f) => n + sel[f].size, 0);

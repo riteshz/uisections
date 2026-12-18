@@ -3,6 +3,7 @@
 // result count. On Explore it filters in place; elsewhere it opens Explore filtered,
 // starting from the page's own facet (BaseLayout's filterPreset).
 import Icon from './Icon.astro';
+import { totals } from '../lib/data';
 ---
 <dialog class="flt" data-filter-dialog aria-labelledby="flt-title">
   <div class="flt-box">
@@ -10,8 +11,8 @@ import Icon from './Icon.astro';
     <div class="flt-search">
       <label class="sr-only" for="flt-q">Search filters</label>
       <Icon name="search" size={18} />
-      <input id="flt-q" type="search" placeholder="Search section types, styles, industries, companies…" autocomplete="off" spellcheck="false" data-flt-q />
-      <button type="button" class="flt-esc" data-flt-close aria-label="Close filters">esc</button>
+      <input id="flt-q" type="search" placeholder="Search section types, styles, industries, companies…" data-short="Search filters…" autocomplete="off" spellcheck="false" data-flt-q />
+      <button type="button" class="esc-btn" data-flt-close aria-label="Close filters"><span>Esc</span><Icon name="x" size={20} /></button>
     </div>
     <div class="flt-body">
       <nav class="flt-rail" aria-label="Filter groups">
@@ -28,7 +29,11 @@ import Icon from './Icon.astro';
       <ul class="flt-chips" aria-label="Selected filters" data-flt-chips></ul>
       <div class="flt-actions">
         <button type="button" class="flt-reset" data-flt-reset>Reset</button>
-        <button type="button" class="flt-apply" data-flt-apply>Show sections</button>
+        <button type="button" class="flt-apply" data-flt-apply>
+          {/* The longest label, unseen: it sets the width, so Reset never moves as the count changes. */}
+          <span class="size" aria-hidden="true">Show all {totals.sections.toLocaleString('en-US')} sections</span>
+          <span data-flt-apply-label>Show sections</span>
+        </button>
       </div>
     </div>
   </div>
@@ -51,10 +56,19 @@ import Icon from './Icon.astro';
     overflow: hidden;
   }
   .flt::backdrop { background: rgb(12 12 14 / 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-  .flt[open] { animation: flt-in 0.24s var(--ease-out-expo) both; }
-  .flt[open]::backdrop { animation: flt-fade 0.22s var(--ease-out) both; }
-  @keyframes flt-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
-  @keyframes flt-fade { from { opacity: 0; } }
+  /* Rises in, fades out. The exit keeps the closed dialog on screen for 0.15s, which needs
+     `overlay`; browsers without it close at once. */
+  .flt, .flt::backdrop { opacity: 0; }
+  .flt[open], .flt[open]::backdrop { opacity: 1; }
+  .flt:not([open]) { pointer-events: none; }
+  @supports (overlay: auto) {
+    .flt, .flt::backdrop { transition: opacity 0.15s var(--ease-out), display 0.15s allow-discrete, overlay 0.15s allow-discrete; }
+  }
+  .flt[open], .flt[open]::backdrop { transition: opacity 0.24s var(--ease-out-expo), transform 0.24s var(--ease-out-expo); }
+  @starting-style {
+    .flt[open] { opacity: 0; transform: translateY(10px) scale(0.98); }
+    .flt[open]::backdrop { opacity: 0; }
+  }
 
   .flt-box { display: flex; flex-direction: column; height: 100%; }
   .flt-search { flex: none; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 14px 0 22px; border-bottom: 1px solid var(--line); color: var(--ink-4); }
@@ -62,16 +76,17 @@ import Icon from './Icon.astro';
   .flt-search input::placeholder { color: var(--ink-4); }
   .flt-search input:focus-visible { box-shadow: none; }
   .flt-search input::-webkit-search-cancel-button { display: none; }
-  .flt-esc { height: 26px; padding: 0 9px; border-radius: 8px; corner-shape: squircle; background: var(--wash); font-size: 0.75rem; font-weight: 550; color: var(--ink-3); cursor: pointer; }
 
   .flt-body { flex: 1; min-height: 0; display: flex; }
   .flt-rail { flex: none; display: flex; flex-direction: column; gap: 2px; width: 200px; padding: 12px 10px; border-right: 1px solid var(--line); }
-  .flt-rail button { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: var(--r-btn-sm); corner-shape: squircle; color: var(--ink-3); font-size: 0.875rem; text-align: left; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+  .flt-rail button { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: var(--r-btn-sm); corner-shape: squircle; color: var(--ink-3); font-size: 0.875rem; text-align: left; cursor: pointer; transition: background-color 0.15s, color 0.15s, scale 0.16s var(--ease-out-expo); }
+  .flt-rail button:active { scale: var(--press); }
   .flt-rail button[aria-current='true'] { background: var(--wash); color: var(--ink); font-weight: 560; }
   @media (hover: hover) { .flt-rail button:hover { background: var(--wash); color: var(--ink); } }
 
   .flt-list { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px 16px; scrollbar-width: thin; }
   .flt-note { padding: 24px 8px; color: var(--ink-4); font-size: 0.875rem; }
+  .flt-note .btn { display: flex; margin-top: 14px; }
   .flt-group { margin: 0; padding: 0; border: 0; }
   .flt-group[hidden] { display: none; }
   .flt-group legend { padding: 16px 8px 6px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
@@ -84,13 +99,16 @@ import Icon from './Icon.astro';
 
   .flt-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 12px 16px 12px 20px; border-top: 1px solid var(--line); box-sizing: border-box; }
   .flt-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-height: 64px; overflow: hidden; }
-  .flt-chips button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 12px; border-radius: 10px; corner-shape: squircle; background: var(--wash); font-size: 0.8125rem; font-weight: 520; cursor: pointer; }
+  .flt-chips button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px 0 12px; border-radius: 10px; corner-shape: squircle; background: var(--wash); font-size: 0.8125rem; font-weight: 520; cursor: pointer; transition: scale 0.16s var(--ease-out-expo); }
+  .flt-chips button:active { scale: var(--press); }
   .flt-chips button svg { opacity: 0.6; }
   .flt-actions { flex: none; display: flex; gap: 8px; }
-  .flt-reset, .flt-apply { height: 44px; padding: 0 18px; border-radius: var(--r-btn); corner-shape: squircle; font-size: 0.875rem; font-weight: 550; cursor: pointer; transition: background-color 0.15s, scale 0.2s var(--ease-spring); }
+  .flt-reset, .flt-apply { height: 44px; padding: 0 18px; border-radius: var(--r-btn); corner-shape: squircle; font-size: 0.875rem; font-weight: 550; cursor: pointer; white-space: nowrap; transition: background-color 0.15s, scale 0.16s var(--ease-out-expo); }
   .flt-reset { background: var(--wash); color: var(--ink); }
-  .flt-apply { background: var(--ink); color: #fff; }
-  .flt-reset:active, .flt-apply:active { scale: 0.97; }
+  .flt-apply { display: grid; place-items: center; background: var(--ink); color: #fff; font-variant-numeric: tabular-nums; }
+  .flt-apply > span { grid-area: 1 / 1; }
+  .flt-apply .size { visibility: hidden; }
+  .flt-reset:active, .flt-apply:active { scale: var(--press); }
   @media (hover: hover) { .flt-reset:hover { background: var(--wash-hover); } .flt-apply:hover { background: #2a2b2e; } }
 
   /* Phones: a full-height sheet, groups as a scrolling row above the list. */
@@ -100,9 +118,8 @@ import Icon from './Icon.astro';
     .flt-rail { flex-direction: row; width: auto; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
     .flt-rail button { flex: none; }
     .flt-foot { flex-direction: column; align-items: stretch; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-    .flt-actions > * { flex: 1; }
+    .flt-actions > * { flex: 1 1 auto; }
   }
-  @media (prefers-reduced-motion: reduce) { .flt[open], .flt[open]::backdrop { animation: none; } }
 </style>
 
 <script>
@@ -115,6 +132,7 @@ import Icon from './Icon.astro';
     const q = dialog.querySelector<HTMLInputElement>('[data-flt-q]')!;
     const chips = dialog.querySelector<HTMLElement>('[data-flt-chips]')!;
     const apply = dialog.querySelector<HTMLButtonElement>('[data-flt-apply]')!;
+    const applyLabel = dialog.querySelector<HTMLElement>('[data-flt-apply-label]')!;
     const rail = [...dialog.querySelectorAll<HTMLButtonElement>('[data-flt-jump]')];
     const TITLES: Record<Facet, string> = { type: 'Section type', style: 'Style', industry: 'Industry', company: 'Company' };
     const onExplore = location.pathname === '/';
@@ -193,7 +211,7 @@ import Icon from './Icon.astro';
         ),
       );
       const n = data.sections.filter(matcher(data, sel)).length;
-      apply.textContent = selectionSize(sel) ? `Show ${n.toLocaleString('en-US')} ${n === 1 ? 'section' : 'sections'}` : `Show all ${n.toLocaleString('en-US')} sections`;
+      applyLabel.textContent = selectionSize(sel) ? `Show ${n.toLocaleString('en-US')} ${n === 1 ? 'section' : 'sections'}` : `Show all ${n.toLocaleString('en-US')} sections`;
       apply.disabled = n === 0;
     }
 
@@ -216,8 +234,27 @@ import Icon from './Icon.astro';
       q.value = '';
       dialog!.showModal();
       q.focus();
+      await load();
+    }
+
+    async function load() {
       if (!data) {
-        data = await loadExplore();
+        const note = document.createElement('p');
+        note.className = 'flt-note';
+        note.textContent = 'Loading filters…';
+        list.replaceChildren(note);
+        try {
+          data = await loadExplore();
+        } catch {
+          note.textContent = 'The filters didn’t load. Check your connection and try again.';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'btn btn-secondary btn-sm';
+          retry.textContent = 'Try again';
+          retry.addEventListener('click', load);
+          note.append(retry);
+          return;
+        }
         render(data);
       }
       filterRows();
@@ -236,7 +273,7 @@ import Icon from './Icon.astro';
     for (const b of rail) {
       b.addEventListener('click', () => {
         const group = list.querySelector<HTMLElement>(`[data-group="${b.dataset.fltJump}"]`);
-        if (group) list.scrollTo({ top: group.offsetTop - list.offsetTop, behavior: 'smooth' });
+        if (group) list.scrollTo({ top: group.offsetTop - list.offsetTop, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       });
     }
     // Highlight the group in view.

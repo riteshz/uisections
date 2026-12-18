@@ -105,7 +105,7 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
     position: relative; display: flex; align-items: center; gap: 10px; flex: 0 1 340px; min-width: 0; height: 44px; padding: 0 16px;
     border-radius: var(--r-btn); corner-shape: squircle; background: var(--wash); color: var(--ink-4); transition: background-color 0.16s, box-shadow 0.16s;
   }
-  .ci-field:hover { background: var(--wash-hover); }
+  @media (hover: hover) { .ci-field:hover { background: var(--wash-hover); } }
   .ci-field:focus-within { background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong), var(--focus); }
   .ci-field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 0.9375rem; color: var(--ink); }
   .ci-field input::placeholder { color: var(--ink-4); }
@@ -129,9 +129,9 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
     flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-btn-sm); corner-shape: squircle;
     font-size: 0.8125rem; font-weight: 560; font-variant-numeric: tabular-nums;
   }
-  .ci-letters a { color: var(--ink-2); transition: background-color 0.15s, color 0.15s, scale 0.2s var(--ease-spring); }
-  .ci-letters a:hover { background: var(--wash-hover); color: var(--ink); }
-  .ci-letters a:active { scale: 0.92; transition-duration: 90ms; }
+  .ci-letters a { color: var(--ink-2); transition: background-color 0.15s, color 0.15s, scale 0.16s var(--ease-out-expo); }
+  @media (hover: hover) { .ci-letters a:hover { background: var(--wash-hover); color: var(--ink); } }
+  .ci-letters a:active { scale: var(--press); }
   .ci-letters a[aria-disabled='true'] { color: var(--sub); pointer-events: none; }
   .ci-letters span { color: var(--sub); }
   @media (max-width: 720px) { .ci-letters a, .ci-letters span { width: 30px; } }
@@ -148,9 +148,9 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
   .ci-list { display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); padding-bottom: 20px; }
   .ci-item {
     display: flex; align-items: center; gap: 14px; min-width: 0; padding: 8px; margin-inline: -8px; border-radius: 16px;
-    transition: background-color 0.2s var(--ease-out);
+    transition: background-color 0.2s var(--ease-out), scale 0.16s var(--ease-out-expo);
   }
-  .ci-thumb { flex: none; display: block; width: 96px; aspect-ratio: 16 / 10; border-radius: 8px; transition: translate 0.3s var(--ease-out); }
+  .ci-thumb { flex: none; display: block; width: 96px; aspect-ratio: 16 / 10; border-radius: 8px; transition: translate 0.2s var(--ease-out); }
   @media (max-width: 560px) {
     .ci-list { gap: 0; padding-bottom: 12px; }
     .ci-item { gap: 12px; padding: 6px 8px; }
@@ -164,12 +164,14 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
     .ci-item:hover { background: var(--wash); }
     .ci-item:hover .ci-thumb { translate: 0 -2px; }
   }
-  .ci-item:active { scale: 0.99; }
+  .ci-item:active { scale: var(--press-card); }
 
   .ci-empty { display: grid; justify-items: start; gap: 14px; padding: 32px 0; color: var(--ink-3); }
 </style>
 
 <script>
+  import { edgeFade } from '../scripts/edge-fade';
+
   const root = document.querySelector<HTMLElement>('[data-company-index]');
   if (root) {
     const input = root.querySelector<HTMLInputElement>('[data-ci-input]')!;
@@ -222,14 +224,6 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en
     window.addEventListener('pageshow', () => { if (input.value) apply(); });
 
     // Edge fades on the letter bar when it scrolls (narrow screens).
-    if (row) {
-      const update = () => {
-        const max = row.scrollWidth - row.clientWidth;
-        const x = row.scrollLeft;
-        row.dataset.over = max <= 2 ? '' : x <= 2 ? 'end' : x >= max - 2 ? 'start' : 'both';
-      };
-      row.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-      new ResizeObserver(update).observe(row);
-    }
+    if (row) edgeFade(row);
   }
 </script>

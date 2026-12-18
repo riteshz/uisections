@@ -83,12 +83,13 @@ const isCurrent = (href: string) =>
     transition: opacity 0.2s, translate 0.26s var(--ease-morph), visibility 0s linear 0.26s;
   }
 
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 620; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--ink); }
-  .brand:active { scale: 0.98; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 620; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--ink); transition: scale 0.16s var(--ease-out-expo); }
+  .brand:active { scale: var(--press); }
   .nav { display: flex; gap: 24px; }
-  .nav a { font-size: 0.875rem; font-weight: 520; color: var(--ink-3); transition: color 0.16s, scale 0.12s; }
-  .nav a:hover, .nav a[aria-current='page'] { color: var(--ink); }
-  .nav a:active { scale: 0.985; }
+  .nav a { font-size: 0.875rem; font-weight: 520; color: var(--ink-3); transition: color 0.16s, scale 0.16s var(--ease-out-expo); }
+  .nav a[aria-current='page'] { color: var(--ink); }
+  @media (hover: hover) { .nav a:hover { color: var(--ink); } }
+  .nav a:active { scale: var(--press); }
 
   .about {
     display: inline-flex;
@@ -101,10 +102,10 @@ const isCurrent = (href: string) =>
     color: var(--ink);
     font-size: 0.8125rem;
     font-weight: 550;
-    transition: background-color 0.16s, scale 0.2s var(--ease-spring);
+    transition: background-color 0.16s, scale 0.16s var(--ease-out-expo);
   }
   @media (hover: hover) { .about:hover { background: var(--wash-hover); } }
-  .about:active { scale: 0.97; }
+  .about:active { scale: var(--press); }
   .about[aria-current='page'] { background: var(--ink); color: #fff; }
 
   .menu { display: none; position: relative; }
@@ -146,6 +147,9 @@ const isCurrent = (href: string) =>
   }
   @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
     .site-header[data-bare] { translate: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu[open] .menu-panel { animation: fade 0.15s var(--ease-out) both; }
   }
 </style>
 

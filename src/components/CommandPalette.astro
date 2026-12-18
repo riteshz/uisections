@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
       <input
         type="search"
         placeholder="Search section types, styles, companies…"
+        data-short="Search sections…"
         autocomplete="off"
         spellcheck="false"
         data-pal-input
@@ -17,7 +18,7 @@ import Icon from './Icon.astro';
         aria-autocomplete="list"
         aria-expanded="true"
       />
-      <button type="button" class="pal-esc" data-pal-close aria-label="Close search">Esc</button>
+      <button type="button" class="esc-btn" data-pal-close aria-label="Close search"><span>Esc</span><Icon name="x" size={20} /></button>
     </div>
     <div class="pal-scroll">
       <ul class="pal-results" id="pal-results" role="listbox" aria-label="Results" data-pal-results></ul>
@@ -53,10 +54,7 @@ import Icon from './Icon.astro';
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
-  .pal[open] { animation: pal-in 0.22s var(--ease-out-expo) both; }
-  .pal[open]::backdrop { animation: pal-fade 0.22s var(--ease-out) both; }
-  @keyframes pal-in { from { opacity: 0; transform: translateY(-8px) scale(0.97); } }
-  @keyframes pal-fade { from { opacity: 0; } }
+  /* No open or close animation: it is opened from the keyboard and typed into at once. */
 
   .pal-box { display: flex; flex-direction: column; max-height: inherit; }
   /* Only the results scroll and shrink; the search row and footer keep their size. */
@@ -85,19 +83,6 @@ import Icon from './Icon.astro';
   .pal-input input::placeholder { color: var(--ink-4); }
   .pal-input input:focus-visible { box-shadow: none; }
   .pal-input input::-webkit-search-cancel-button { display: none; }
-  .pal-esc {
-    height: 26px;
-    padding: 0 8px;
-    border-radius: 8px;
-    corner-shape: squircle;
-    background: var(--wash);
-    font-size: 0.75rem;
-    font-weight: 550;
-    color: var(--ink-3);
-    cursor: pointer;
-    transition: background-color 0.15s;
-  }
-  .pal-esc:hover { background: var(--wash-hover); }
 
   .pal-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .pal-results { padding: 6px 8px 10px; }
@@ -132,7 +117,6 @@ import Icon from './Icon.astro';
     corner-shape: squircle;
     background: var(--wash);
     color: var(--ink-3);
-    transition: background-color 0.15s, color 0.15s;
   }
   .pal-label { flex: 1; min-width: 0; font-size: 0.9375rem; font-weight: 530; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pal-label mark { background: none; color: var(--ink); font-weight: 650; }
@@ -162,8 +146,10 @@ import Icon from './Icon.astro';
 
   @media (max-width: 640px) {
     .pal { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
-    .pal[open] { animation-name: pal-fade; }
-    .pal-foot .hints { display: none; }
+  }
+  /* Keyboard hints need a keyboard. */
+  @media (max-width: 640px), (hover: none) {
+    .pal-foot .hints, .pal-item[aria-selected='true'] .pal-enter { display: none; }
   }
 </style>
 

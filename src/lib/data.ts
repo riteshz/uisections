@@ -121,6 +121,22 @@ export const FACETS: { id: Tag['facet']; label: string }[] = [
   { id: 'type', label: 'Typography' },
 ];
 
+/**
+ * Two covers per card for cards shown together. Each card keeps its own covers unless an earlier
+ * card already shows them; then its next hero, or its next section of any type, steps in.
+ */
+export function distinctCovers<T extends { covers: string[]; sectionIds: string[] }>(list: T[]) {
+  const used = new Set<string>();
+  return new Map(
+    list.map((x) => {
+      const heroes = x.sectionIds.filter((id) => getSection(id)?.category === 'hero');
+      const picks = [...new Set([...x.covers, ...heroes, ...x.sectionIds])].filter((id) => !used.has(id)).slice(0, 2);
+      for (const id of picks) used.add(id);
+      return [x, picks.length ? picks : x.covers] as const;
+    }),
+  );
+}
+
 /** Share of sections carrying each tag, most common first. */
 export function tagStats(list: Section[], limit = 8) {
   const counts = new Map<string, number>();

@@ -22,7 +22,7 @@ const taxonomy = {
         <div class="lb-copy" data-lb-copy>
           <button type="button" class="lb-copy-main" data-lb-copy-main aria-label="Copy image">
             <span class="lb-copy-ic" aria-hidden="true"><Icon name="copy" size={16} /><Icon name="check" size={16} /></span>
-            <span class="lb-copy-label" data-label>Copy</span>
+            <span class="lb-copy-label">Copy</span>
           </button>
           <button type="button" class="lb-copy-toggle" data-lb-copy-toggle aria-label="More copy options" aria-haspopup="menu" aria-expanded="false" aria-controls="lb-copy-menu">
             <Icon name="chevron-down" size={16} />
@@ -38,7 +38,7 @@ const taxonomy = {
         </div>
         <button type="button" class="btn btn-secondary btn-sm lb-prompt" data-lb-prompt aria-label="Copy as prompt" title="Copy a prompt for v0, Lovable, Cursor or Claude">
           <span class="lb-copy-ic" aria-hidden="true"><Icon name="terminal" size={16} /><Icon name="check" size={16} /></span>
-          <span class="lb-prompt-label" data-label>Copy as prompt</span>
+          <span class="lb-prompt-label">Copy as prompt</span>
         </button>
         <button type="button" class="icon-btn" data-lb-close aria-label="Close preview" aria-keyshortcuts="Escape"><Icon name="x" size={20} /></button>
       </div>
@@ -53,7 +53,7 @@ const taxonomy = {
     <div class="lb-foot">
       <ul class="lb-tags" data-lb-tags aria-label="Section type and styles"></ul>
       <div class="lb-nav">
-        <a class="lb-more" href="/companies/" data-lb-company hidden><span data-lb-more-label>More from this company</span><Icon name="arrow-right" size={15} /></a>
+        <a class="lb-more" href="/companies/" data-lb-company hidden><span data-lb-more-label>More from this company</span><Icon name="arrow-right" size={15} class="go-arrow" /></a>
         <div class="lb-pager">
           <button type="button" class="icon-btn" data-lb-prev aria-label="Previous section" aria-keyshortcuts="ArrowLeft"><Icon name="arrow-left" size={18} /></button>
           <span class="lb-pos tabular" data-lb-pos aria-live="polite"></span>
@@ -69,7 +69,9 @@ const taxonomy = {
 <script type="application/json" id="ui-taxonomy" set:html={JSON.stringify(taxonomy)} />
 
 <style is:global>
+  /* The page behind holds still: no scrolling, and no jump sideways as the scrollbar goes. */
   html:has(dialog[open]) { overflow: hidden; }
+  html:has(dialog[open]) body { padding-right: var(--scrollbar, 0px); }
 
   .lb {
     position: fixed;
@@ -91,8 +93,10 @@ const taxonomy = {
     -webkit-backdrop-filter: blur(10px) saturate(120%);
     backdrop-filter: blur(10px) saturate(120%);
   }
-  .lb[open]::backdrop { animation: lb-fade 0.28s var(--ease-out) both; }
-  .lb.is-closing::backdrop { animation: lb-fade-out 0.2s var(--ease-out) both; }
+  /* Open and close are transitions between two states, so either can turn around midway.
+     The exit is 0.2s: EXIT_MS in the script must stay a little longer. */
+  .lb::backdrop { opacity: 0; transition: opacity 0.2s var(--ease-out); }
+  .lb.is-shown::backdrop { opacity: var(--dim, 1); transition-duration: 0.28s; }
 
   .lb-panel {
     display: grid;
@@ -107,8 +111,11 @@ const taxonomy = {
     overflow: hidden;
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 32px 80px -24px rgb(0 0 0 / 0.5);
   }
-  .lb[open] .lb-panel { animation: lb-in 0.42s var(--ease-out-expo) both; }
-  .lb.is-closing .lb-panel { animation: lb-out 0.2s var(--ease-out) both; }
+  /* It grows out of the clicked card and back into it: the script sets transform-origin. */
+  .lb-panel { opacity: 0; transform: scale(0.96); transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+  .lb.is-shown .lb-panel { opacity: 1; transform: none; transition: opacity 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo); }
+  /* Opened from the keyboard: a fade, no movement. */
+  @media (min-width: 721px) { .lb.is-still .lb-panel { transform: none; } }
 
   /* Header */
   .lb-bar {
@@ -137,15 +144,15 @@ const taxonomy = {
     background: var(--ink);
     color: #fff;
     cursor: pointer;
-    transition: background-color 0.15s var(--ease-out), scale 0.2s var(--ease-spring);
+    transition: background-color 0.15s var(--ease-out), scale 0.16s var(--ease-out-expo);
   }
   .lb-copy { border-radius: var(--r-btn-sm); }
   .lb-copy-main, .lb-copy-toggle { corner-shape: squircle; }
   .lb-copy-main { gap: 7px; padding: 0 12px 0 13px; border-radius: var(--r-btn-sm) 0 0 var(--r-btn-sm); font-size: 0.875rem; font-weight: 550; white-space: nowrap; }
   .lb-copy-toggle { width: 32px; padding-right: 2px; border-radius: 0 var(--r-btn-sm) var(--r-btn-sm) 0; box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.16); }
-  .lb-copy-toggle svg { transition: rotate 0.28s var(--ease-soft); }
+  .lb-copy-toggle svg { transition: rotate 0.2s var(--ease-out-expo); }
   .lb-copy-toggle[aria-expanded="true"] svg { rotate: 180deg; }
-  .lb-copy-main:active, .lb-copy-toggle:active { scale: 0.96; transition-duration: 90ms; }
+  .lb-copy-main:active, .lb-copy-toggle:active { scale: var(--press); }
   .lb .is-busy { cursor: progress; }
   .lb .is-busy .lb-copy-ic { animation: lb-pulse 0.9s ease-in-out infinite alternate; }
   .lb-copy-ic { display: grid; }
@@ -187,8 +194,12 @@ const taxonomy = {
     transition: background-color 0.12s;
   }
   .lb-menu button > svg { flex: none; color: var(--ink-4); transition: color 0.12s; }
-  .lb-menu button:hover, .lb-menu button:focus-visible { background: var(--wash); }
-  .lb-menu button:hover > svg, .lb-menu button:focus-visible > svg { color: var(--ink); }
+  .lb-menu button:focus-visible { background: var(--wash); }
+  .lb-menu button:focus-visible > svg { color: var(--ink); }
+  @media (hover: hover) {
+    .lb-menu button:hover { background: var(--wash); }
+    .lb-menu button:hover > svg { color: var(--ink); }
+  }
   .lb-menu b { display: block; font-size: 0.9375rem; line-height: 1.3; font-weight: 550; }
   .lb-menu small { display: block; font-size: 0.75rem; line-height: 1.35; color: var(--ink-4); }
 
@@ -223,7 +234,9 @@ const taxonomy = {
     display: flex;
     flex-direction: column;
     justify-content: safe center;
-    overflow-y: auto;
+    position: relative;
+    overflow: hidden auto;
+    touch-action: pan-y pinch-zoom; /* sideways swipes are ours (viewer-gestures.ts) */
     overscroll-behavior: contain;
     padding: 28px;
     background: var(--surface);
@@ -244,9 +257,9 @@ const taxonomy = {
     background-position: top center;
     box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 16px 40px -20px rgb(0 0 0 / 0.25);
   }
-  .lb-img.is-swapping { animation: lb-swap 0.32s var(--ease-out-expo) both; }
-  .lb-img.from-left { --dx: -14px; }
-  .lb-img.from-right { --dx: 14px; }
+  /* The neighbouring section, beside the current one during a swipe. */
+  .lb-peer { position: absolute; margin: 0; pointer-events: none; }
+  .lb-peer[hidden] { display: none; }
 
   /* Footer */
   .lb-foot {
@@ -258,13 +271,13 @@ const taxonomy = {
     padding: 12px 14px 12px 20px;
     border-top: 1px solid var(--line);
   }
-  .lb-tags { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+  .lb-tags { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; --fade: 32px; }
   .lb-tags::-webkit-scrollbar { display: none; }
   .lb-tags li { flex: none; }
   .lb-tags .tag.is-category { background: var(--ink); color: #fff; }
   .lb-nav { display: flex; align-items: center; gap: 14px; flex: none; }
-  .lb-more { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 550; color: var(--ink-2); transition: color 0.15s, gap 0.2s var(--ease-spring); white-space: nowrap; }
-  .lb-more:hover { color: var(--ink); gap: 9px; }
+  .lb-more { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 550; color: var(--ink-2); transition: color 0.15s; white-space: nowrap; }
+  @media (hover: hover) { .lb-more:hover { color: var(--ink); } }
   .lb-more[hidden] { display: none; }
   .lb-pager { display: flex; align-items: center; gap: 2px; padding-left: 14px; border-left: 1px solid var(--line); }
   .lb-pos { min-width: 64px; text-align: center; font-size: 0.8125rem; color: var(--ink-4); }
@@ -286,21 +299,14 @@ const taxonomy = {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     cursor: pointer;
-    transition: background-color 0.18s, scale 0.26s var(--ease-soft);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-out), background-color 0.18s, scale 0.16s var(--ease-out-expo);
   }
-  .lb-arrow:hover { background: rgb(255 255 255 / 0.26); scale: 1.06; }
-  .lb-arrow:active { scale: 0.94; transition-duration: 90ms; }
+  .lb.is-shown .lb-arrow { opacity: 1; }
+  @media (hover: hover) { .lb-arrow:hover { background: rgb(255 255 255 / 0.26); } }
+  .lb-arrow:active { scale: var(--press); }
   .lb-arrow.prev { left: 20px; }
   .lb-arrow.next { right: 20px; }
-  .lb[open] .lb-arrow { animation: lb-fade 0.3s var(--ease-out) 0.12s both; }
-
-  @keyframes lb-fade { from { opacity: 0; } }
-  @keyframes lb-fade-out { to { opacity: 0; } }
-  @keyframes lb-in { from { opacity: 0; transform: translateY(18px) scale(0.985); } }
-  @keyframes lb-out { to { opacity: 0; transform: translateY(8px) scale(0.99); } }
-  @keyframes lb-up { from { transform: translateY(100%); } }
-  @keyframes lb-down { to { transform: translateY(100%); } }
-  @keyframes lb-swap { from { opacity: 0.35; transform: translateX(var(--dx, 0)); } }
   @keyframes lb-menu-in { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
   @keyframes lb-pulse { to { opacity: 0.4; } }
 
@@ -316,9 +322,15 @@ const taxonomy = {
     .lb-stage { touch-action: pan-y; }
     .lb[open] { place-items: end stretch; }
     .lb-panel { width: 100%; height: calc(100dvh - 12px); border-radius: 20px 20px 0 0; }
-    .lb[open] .lb-panel { animation: lb-up 0.44s var(--ease-out-expo) both; }
-    .lb.is-closing .lb-panel { animation: lb-down 0.24s var(--ease-out) both; }
-    .lb-bar { padding: 10px 8px 10px 14px; }
+    /* A bottom sheet: it slides, it doesn't fade. */
+    .lb-panel { opacity: 1; transform: translateY(100%); }
+    .lb.is-shown .lb-panel { transition: transform 0.44s var(--ease-out-expo); }
+    /* Pulled by a finger: it follows exactly, then settles or closes (PULL_MS in viewer-gestures.ts). */
+    .lb.is-pulled .lb-panel { transition: transform 0.3s var(--ease-drawer); }
+    .lb.is-pulled::backdrop { transition: opacity 0.3s var(--ease-drawer); }
+    .lb.is-dragging .lb-panel, .lb.is-dragging::backdrop { transition: none; }
+    .lb-panel { box-shadow: 0 24px 0 #fff; } /* no gap below when it is pulled up */
+    .lb-bar { padding: 10px 8px 10px 14px; touch-action: none; }
     .lb-copy-label, .lb-prompt-label { display: none; }
     .lb-prompt { width: 40px; height: 40px; padding: 0; }
     .lb-copy-main, .lb-copy-toggle { height: 40px; }
@@ -331,21 +343,30 @@ const taxonomy = {
     .lb-pager { border-left: 0; padding-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lb-img.is-swapping, .lb-menu, .lb .is-busy .lb-copy-ic { animation: none; }
+    /* The viewer fades instead of moving, on phones too. */
+    .lb-panel { opacity: 0; transform: none; transition: opacity 0.2s var(--ease-out); }
+    .lb.is-shown .lb-panel { opacity: 1; transition: opacity 0.2s var(--ease-out); }
+    .lb-menu { animation: fade 0.15s var(--ease-out) both; }
+    .lb .is-busy .lb-copy-ic { animation: none; }
     .lb-toast { transition: opacity 0.2s; translate: 0 0; }
   }
 </style>
 
 <script>
+  import { edgeFade } from '../scripts/edge-fade';
+  import { PULL_MS, viewerGestures } from '../scripts/viewer-gestures';
+
   type Taxonomy = { c: Record<string, [string, string]>; t: Record<string, [string, string, string?]> };
   const dialog = document.querySelector<HTMLDialogElement>('dialog[data-lb]')!;
   const taxonomy: Taxonomy = JSON.parse(document.getElementById('ui-taxonomy')?.textContent || '{"c":{},"t":{}}');
 
   if (dialog) {
     const $ = <T extends HTMLElement>(sel: string) => dialog.querySelector<T>(sel)!;
+    const panel = $<HTMLElement>('[data-lb-panel]');
     const stage = $<HTMLElement>('[data-lb-stage]');
     const img = $<HTMLImageElement>('[data-lb-img]');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const tagRow = $<HTMLElement>('[data-lb-tags]');
+    const fadeTags = edgeFade(tagRow);
     type Umami = { track: (event: string, data?: Record<string, string>) => void };
     /** Umami custom event for the section on screen; a no-op when analytics is blocked or not loaded. */
     const track = (event: string) => {
@@ -355,6 +376,8 @@ const taxonomy = {
     let currentA: HTMLAnchorElement | null = null;
     let pushed = false;
     let closing = false;
+    let closeTimer = 0;
+    const EXIT_MS = 220; // the 0.2s exit transitions plus one frame
 
     const anchors = () => [...document.querySelectorAll<HTMLAnchorElement>('li.card:not([hidden]) a[data-lightbox]')];
     const cardOf = (a: HTMLAnchorElement) => a.closest<HTMLElement>('[data-id]')!;
@@ -371,14 +394,22 @@ const taxonomy = {
       return li;
     }
 
-    function fill(a: HTMLAnchorElement, dir = 0) {
+    /** Draws a section into an image: its own shape at once, the thumbnail until the file arrives. */
+    function paint(to: HTMLImageElement, a: HTMLAnchorElement) {
+      to.width = Number(a.dataset.w);
+      to.height = Number(a.dataset.h);
+      to.style.backgroundImage = a.dataset.thumb ? `url("${a.dataset.thumb}")` : '';
+      to.src = srcFor(a);
+    }
+
+    function fill(a: HTMLAnchorElement) {
       const card = cardOf(a);
       const [catLabel, catHref] = taxonomy.c[card.dataset.cat ?? ''] ?? ['Website', ''];
       const companyHref = card.dataset.companyHref;
       const name = card.dataset.companyName || 'Website';
       $('[data-lb-title]').textContent = name;
       $('[data-lb-sub]').textContent = a.dataset.headline ? `${catLabel} section · “${a.dataset.headline}”` : `${catLabel} section`;
-      $('[data-lb-tags]').replaceChildren(
+      tagRow.replaceChildren(
         chip(catLabel, catHref, true),
         ...(card.dataset.tags ?? '').split(' ').filter(Boolean).map((t) => {
           const [label, href] = taxonomy.t[t] ?? [t, ''];
@@ -391,16 +422,8 @@ const taxonomy = {
       if (companyHref) more.href = companyHref;
       $('[data-lb-more-label]').textContent = card.dataset.companyCount ? `More from ${name} (${card.dataset.companyCount})` : `More from ${name}`;
 
-      img.width = Number(a.dataset.w);
-      img.height = Number(a.dataset.h);
-      img.style.backgroundImage = a.dataset.thumb ? `url("${a.dataset.thumb}")` : '';
       img.alt = card.querySelector('img')?.alt ?? '';
-      img.src = srcFor(a);
-      if (dir && !reduce.matches) {
-        img.classList.remove('is-swapping', 'from-left', 'from-right');
-        void img.offsetWidth;
-        img.classList.add('is-swapping', dir > 0 ? 'from-right' : 'from-left');
-      }
+      paint(img, a);
 
       const list = anchors();
       const i = list.indexOf(a);
@@ -411,62 +434,85 @@ const taxonomy = {
       currentA = a;
       setMenu(false);
       resetCopy();
+      tagRow.scrollLeft = 0;
+      fadeTags();
     }
 
-    function open(a: HTMLAnchorElement, { push = true, dir = 0 } = {}) {
-      fill(a, dir);
+    /** Points the panel's scale at a card, so it opens from it and closes into it. */
+    function aim(a: HTMLAnchorElement) {
+      const r = a.getBoundingClientRect();
+      const inView = r.bottom > 0 && r.top < innerHeight;
+      panel.style.transformOrigin = inView ? `${r.left + r.width / 2 - panel.offsetLeft}px ${r.top + r.height / 2 - panel.offsetTop}px` : '';
+    }
+
+    function open(a: HTMLAnchorElement, { push = true, still = false } = {}) {
+      fill(a);
       stage.scrollTop = 0;
+      // Reopened while closing: cancel the close and let the transitions turn around.
+      clearTimeout(closeTimer);
+      closing = false;
       if (!dialog.open) {
-        closing = false;
-        dialog.classList.remove('is-closing');
+        dialog.classList.toggle('is-still', still);
         dialog.showModal();
         stage.focus({ preventScroll: true });
+        aim(a);
+        void dialog.offsetWidth; // commit the hidden state, so the entrance starts from it
       }
+      dialog.classList.add('is-shown');
       const hash = `#s-${cardOf(a).dataset.id}`;
       if (push && !pushed) { history.pushState({ lb: true }, '', hash); pushed = true; }
       else history.replaceState(history.state, '', hash);
     }
 
-    function close() {
+    function close({ pulled = false } = {}) {
       if (!dialog.open || closing) return;
       setMenu(false);
+      // Close into the section on screen now, unless the panel is still moving.
+      if (currentA && !panel.getAnimations().length) aim(currentA);
       const card = current;
       const finish = () => {
         closing = false;
-        dialog.classList.remove('is-closing');
+        dialog.classList.remove('is-shown');
         dialog.close();
+        gestures.reset();
         // Return focus to the card that opened the viewer.
         card?.querySelector<HTMLElement>('a[data-lightbox]')?.focus({ preventScroll: true });
       };
-      if (reduce.matches) return finish();
       closing = true;
-      dialog.classList.add('is-closing');
-      setTimeout(finish, 200);
+      dialog.classList.toggle('is-pulled', pulled);
+      gestures.release();
+      dialog.classList.remove('is-shown');
+      closeTimer = window.setTimeout(finish, pulled ? PULL_MS + 20 : EXIT_MS);
     }
 
-    function closeUI() {
-      if (pushed && history.state?.lb) history.back();
-      else {
-        close();
-        history.replaceState(history.state, '', location.pathname + location.search);
-      }
+    function closeUI({ pulled = false } = {}) {
+      const back = pushed && history.state?.lb;
+      close({ pulled }); // first, so the exit doesn't wait for the history event
+      if (back) history.back();
+      else history.replaceState(history.state, '', location.pathname + location.search);
     }
 
-    function step(dir: number) {
+    /** The section before (-1) or after (1) this one; the ends join up. */
+    function neighbour(dir: number) {
       const list = anchors();
+      if (list.length < 2) return;
       const i = list.findIndex((a) => cardOf(a) === current);
-      const next = list[(i + dir + list.length) % list.length];
-      if (next) {
-        open(next, { push: false, dir });
-        cardOf(next).scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      }
+      return list[(i + dir + list.length) % list.length];
+    }
+
+    /** Swaps at once, with no animation, so holding → never flickers. */
+    function step(dir: number) {
+      if (closing) return;
+      const next = neighbour(dir);
+      if (!next) return;
+      open(next, { push: false });
+      cardOf(next).scrollIntoView({ block: 'nearest', behavior: 'instant' });
     }
 
     // --- Copy: image (split button + menu with download) and prompt ----------------
     const copyWrap = $<HTMLElement>('[data-lb-copy]');
     const copyMain = $<HTMLButtonElement>('[data-lb-copy-main]');
     const promptBtn = $<HTMLButtonElement>('[data-lb-prompt]');
-    const idleLabels = new Map([[copyMain, 'Copy'], [promptBtn, 'Copy as prompt']]);
     const toggle = $<HTMLButtonElement>('[data-lb-copy-toggle]');
     const menu = $<HTMLElement>('[data-lb-menu]');
     const toast = $<HTMLElement>('[data-lb-toast]');
@@ -483,13 +529,10 @@ const taxonomy = {
 
     function resetCopy() {
       clearTimeout(doneTimer);
-      for (const [btn, label] of idleLabels) {
-        btn.classList.remove('is-done', 'is-busy');
-        btn.querySelector('[data-label]')!.textContent = label;
-      }
+      for (const btn of [copyMain, promptBtn]) btn.classList.remove('is-done', 'is-busy');
     }
 
-    /** Shows a short confirmation; `done` also flips that button to a check. */
+    /** Shows a short confirmation; `done` also flips that button's icon to a check (its label stays, so nothing moves). */
     function notify(message: string, done?: HTMLButtonElement) {
       clearTimeout(toastTimer);
       resetCopy();
@@ -498,7 +541,6 @@ const taxonomy = {
       toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 2600);
       if (done) {
         done.classList.add('is-done');
-        done.querySelector('[data-label]')!.textContent = 'Copied';
         doneTimer = window.setTimeout(resetCopy, 1800);
       }
     }
@@ -595,7 +637,7 @@ const taxonomy = {
       const colours = palette();
       if (colours.length) {
         const label = (c: { hex: string; accent: boolean }, i: number) => (i === 0 ? `${c.hex} (background)` : c.accent ? `${c.hex} (accent)` : c.hex);
-        style.push(`- Colours: ${colours.map(label).join(', ')}`);
+        style.push(`- Colors: ${colours.map(label).join(', ')}`);
       }
       const source = brand ? `${brand}’s ${noun} section${card.dataset.domain ? ` (${card.dataset.domain})` : ''}` : 'the reference screenshot';
       return [
@@ -610,7 +652,7 @@ const taxonomy = {
         '',
         'Requirements:',
         '- Match the layout, spacing, visual hierarchy and overall feel of the reference.',
-        '- Fully responsive and mobile first, with semantic HTML, accessible colour contrast and visible focus states.',
+        '- Fully responsive and mobile first, with semantic HTML, accessible color contrast and visible focus states.',
         '- Use React and Tailwind CSS unless the project already uses another stack.',
         `- Write original copy and use placeholder imagery; don’t reuse ${brand ? `${brand}’s` : 'the reference’s'} logo, brand assets or text.`,
       ].join('\n');
@@ -697,14 +739,14 @@ const taxonomy = {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      open(a);
+      open(a, { still: e.detail === 0 }); // detail is 0 when the click came from the keyboard
     });
     // Clicks outside the copy menu close it; clicks on the dark scrim close the viewer.
     dialog.addEventListener('click', (e) => {
       if (menuOpen() && !copyWrap.contains(e.target as Node)) setMenu(false);
       if (e.target === dialog) closeUI();
     });
-    $('[data-lb-close]').addEventListener('click', closeUI);
+    $('[data-lb-close]').addEventListener('click', () => closeUI());
     dialog.querySelectorAll('[data-lb-prev]').forEach((b) => b.addEventListener('click', () => step(-1)));
     dialog.querySelectorAll('[data-lb-next]').forEach((b) => b.addEventListener('click', () => step(1)));
     dialog.addEventListener('cancel', (e) => {
@@ -718,17 +760,19 @@ const taxonomy = {
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
 
-    // Touch: swipe left/right on the screenshot to move between sections.
-    let touchX = 0, touchY = 0, touchT = 0;
-    stage.addEventListener('touchstart', (e) => {
-      const t = e.touches[0];
-      touchX = t.clientX; touchY = t.clientY; touchT = Date.now();
-    }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      const t = e.changedTouches[0];
-      const dx = t.clientX - touchX, dy = t.clientY - touchY;
-      if (Date.now() - touchT < 600 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
-    }, { passive: true });
+    // Touch: swipe sideways between sections; on phones, pull the sheet down to close it.
+    const gestures = viewerGestures({
+      dialog, panel, stage, img,
+      bar: $<HTMLElement>('.lb-bar'),
+      paint: (to, dir) => {
+        const a = neighbour(dir);
+        if (a) paint(to, a);
+        return Boolean(a);
+      },
+      step,
+      dismiss: () => closeUI({ pulled: true }),
+      closing: () => closing,
+    });
 
     window.addEventListener('popstate', () => {
       const m = location.hash.match(/^#s-([a-f0-9]+)$/);
@@ -743,8 +787,10 @@ const taxonomy = {
       if (!e.persisted) return;
       pushed = false;
       closing = false;
-      dialog.classList.remove('is-closing');
+      clearTimeout(closeTimer);
+      dialog.classList.remove('is-shown');
       if (dialog.open) dialog.close();
+      gestures.reset();
     });
 
     // Deep link: /hero-sections/#s-abc123 opens that section.

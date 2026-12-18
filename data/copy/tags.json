@@ -1,6 +1,7 @@
 {
   "dark-mode": {
-    "intro": "Product screenshots glow against a dark field, which is much of the appeal of dark mode website design. Near-black, charcoal, or deep navy backgrounds suit developer tools and interface-heavy products, and accent colors read louder on them. Small mistakes show more, though. Muted gray text turns murky, shadows disappear, and long paragraphs of light-on-dark copy tire the eye quickly.",
+    "intro": "Product screenshots glow against a dark field, which is much of the appeal of dark mode website design. Near-black, charcoal, or deep navy backgrounds suit developer tools and interface-heavy products, and accent colors read louder on them.",
+    "introMore": "Small mistakes show more on a dark background. Muted gray text turns murky, shadows disappear, and long paragraphs of light-on-dark copy tire the eye quickly.",
     "tipsTitle": "How to design a dark mode section",
     "tips": [
       {
@@ -22,7 +23,8 @@
     ]
   },
   "gradient": {
-    "intro": "Color blends, meshes, auroras, and soft glows can fill a section background with mood and depth without commissioned photography. That makes gradient website design a common choice for launch pages and product openers. Generic results come easily. Versions that hold up tie the colors to the brand, keep text on calm areas, and let the gradient sit behind the content.",
+    "intro": "Color blends, meshes, auroras, and soft glows can fill a section background with mood and depth without commissioned photography. That makes gradient website design a common choice for launch pages and product openers.",
+    "introMore": "Generic results come easily. Versions that hold up tie the colors to the brand, keep text on calm areas, and let the gradient sit behind the content.",
     "tipsTitle": "How to use gradient backgrounds well",
     "tips": [
       {
@@ -44,7 +46,8 @@
     ]
   },
   "bold-color": {
-    "intro": "Bright blue, orange, lime, or deep green filling a whole panel is hard to ignore, and that is the point. Saturated, clearly non-neutral backgrounds define bold color website design. They make a brand recognizable and give a section presence on a long page. It takes planning. Strong color can overpower product imagery, strain readability, and clash with neighboring sections unless the palette is set page-wide.",
+    "intro": "Bright blue, orange, lime, or deep green filling a whole panel is hard to ignore, and that is the point. Saturated, clearly non-neutral backgrounds define bold color website design.",
+    "introMore": "Saturated backgrounds make a brand recognizable and give a section presence on a long page. It takes planning. Strong color can overpower product imagery, strain readability, and clash with neighboring sections unless the palette is set page-wide.",
     "tipsTitle": "How to design with bold color backgrounds",
     "tips": [
       {
@@ -66,7 +69,8 @@
     ]
   },
   "pastel": {
-    "intro": "Soft tints change how a product feels before anyone reads a word. In pastel website design, light mint, lavender, peach, baby blue, or pale yellow backgrounds and cards set a friendly tone for consumer apps, wellness products, and learning tools. Contrast is the weak spot. Pale fills beside pale text wash out quickly, and a page with too many tints stops looking calm and starts looking unfocused.",
+    "intro": "Soft tints change how a product feels before anyone reads a word. In pastel website design, light mint, lavender, peach, baby blue, or pale yellow backgrounds and cards set a friendly tone for consumer apps, wellness products, and learning tools.",
+    "introMore": "Contrast is the weak spot. Pale fills beside pale text wash out quickly, and a page with too many tints stops looking calm and starts looking unfocused.",
     "tipsTitle": "How to build a pastel color palette",
     "tips": [
       {
@@ -88,7 +92,8 @@
     ]
   },
   "warm-neutral": {
-    "intro": "Pure white reads as a screen. Cream, beige, sand, or a warm off-white reads more like paper, and that shift gives warm neutral website design its softer, editorial feel. It fits brands that want to seem thoughtful and human rather than technical. The catch is the rest of the palette. Cool gray text and borders look dirty on a warm background, so every neutral needs a warm tint.",
+    "intro": "Pure white reads as a screen. Cream, beige, sand, or a warm off-white reads more like paper, and that shift gives warm neutral website design its softer, editorial feel.",
+    "introMore": "Warm neutrals fit brands that want to seem thoughtful and human rather than technical. The catch is the rest of the palette. Cool gray text and borders look dirty on a warm background, so every neutral needs a warm tint.",
     "tipsTitle": "How to design with warm neutral backgrounds",
     "tips": [
       {
@@ -110,7 +115,8 @@
     ]
   },
   "monochrome": {
-    "intro": "Take color away and everything else has to work harder. With a palette of black, white, and gray and almost no accent, monochrome website design moves attention to typography, layout, and detail. Developer tools, design software, and premium brands use it to look precise. Hierarchy then depends entirely on size, weight, and spacing, and a section that gets those wrong looks flat or unfinished.",
+    "intro": "Take color away and everything else has to work harder. With a palette of black, white, and gray and almost no accent, monochrome website design moves attention to typography, layout, and detail.",
+    "introMore": "Developer tools, design software, and premium brands use monochrome to look precise. Hierarchy then depends entirely on size, weight, and spacing, and a section that gets those wrong looks flat or unfinished.",
     "tipsTitle": "How to design a monochrome section",
     "tips": [
       {
@@ -132,7 +138,8 @@
     ]
   },
   "bento": {
-    "intro": "Borrowed from the compartments of a lunch box, a bento grid packs several tiles of different sizes into one tight layout. Any section with many small ideas to show at once can use bento grid website design, from features to integrations, testimonials, and stats. Balance decides whether it works. When tile content is uneven or nothing marks where to start, the grid turns into clutter.",
+    "intro": "Borrowed from the compartments of a lunch box, a bento grid packs several tiles of different sizes into one tight layout. Any section with many small ideas to show at once can use bento grid website design, from features to integrations, testimonials, and stats.",
+    "introMore": "Balance decides whether a bento grid works. When tile content is uneven or nothing marks where to start, the grid turns into clutter.",
     "tipsTitle": "How to design a bento grid layout",
     "tips": [
       {
@@ -154,7 +161,8 @@
     ]
   },
   "alternating": {
-    "intro": "Text on the left, image on the right, then the reverse. The zig-zag of alternating rows ranks among the most dependable patterns in website design, walking readers through a sequence one row at a time, whether that is a feature tour, a process, or a company story. It goes wrong in two familiar ways: rows that all look identical, and phone layouts that scramble the order of text and visuals.",
+    "intro": "Text on the left, image on the right, then the reverse. The zig-zag of alternating rows ranks among the most dependable patterns in website design, walking readers through a sequence one row at a time, whether that is a feature tour, a process, or a company story.",
+    "introMore": "The layout goes wrong in two familiar ways: rows that all look identical, and phone layouts that scramble the order of text and visuals.",
     "tipsTitle": "How to design alternating rows",
     "tips": [
       {
@@ -176,7 +184,8 @@
     ]
   },
   "tabs": {
-    "intro": "Tabs let one section hold several views without growing taller. A tab bar, segmented control, or toggle switches the content in place, whether that is code in different languages, product areas, platforms, or billing periods. Tabs in website design have one big weakness: hidden content. Many visitors never click past the first tab, so the default view has to carry the message by itself.",
+    "intro": "Tabs let one section hold several views without growing taller. A tab bar, segmented control, or toggle switches the content in place, whether that is code in different languages, product areas, platforms, or billing periods.",
+    "introMore": "Tabs in website design have one big weakness: hidden content. Many visitors never click past the first tab, so the default view has to carry the message by itself.",
     "tipsTitle": "How to design tabbed content",
     "tips": [
       {
@@ -198,7 +207,8 @@
     ]
   },
   "carousel": {
-    "intro": "A carousel saves vertical space by moving content sideways. Arrows, pagination dots, or cards cut off at the edge signal that more sits to the side, and carousels in website design often hold testimonials, case studies, or product cards when there are more items than room. Most visitors see only the first slide or two, so later items are easy to miss, and autoplay makes reading harder still.",
+    "intro": "A carousel saves vertical space by moving content sideways. Arrows, pagination dots, or cards cut off at the edge signal that more sits to the side, and carousels in website design often hold testimonials, case studies, or product cards when there are more items than room.",
+    "introMore": "Most visitors see only the first slide or two, so later items are easy to miss, and autoplay makes reading harder still.",
     "tipsTitle": "How to design a usable carousel",
     "tips": [
       {
@@ -220,7 +230,8 @@
     ]
   },
   "table": {
-    "intro": "Some content only makes sense in rows and columns. A table lines up data, specs, prices, or check and cross marks so readers can compare across a row or down a column. Beyond plan pages, tables show up in website design as feature matrices, spec sheets, API references, and usage limits. They fail when every row looks the same and the grid breaks on a phone.",
+    "intro": "Some content only makes sense in rows and columns. A table lines up data, specs, prices, or check and cross marks so readers can compare across a row or down a column.",
+    "introMore": "Beyond plan pages, tables show up in website design as feature matrices, spec sheets, API references, and usage limits. They fail when every row looks the same and the grid breaks on a phone.",
     "tipsTitle": "How to design readable tables",
     "tips": [
       {
@@ -242,7 +253,8 @@
     ]
   },
   "full-bleed-media": {
-    "intro": "When a photo, video frame, or artwork fills the entire section background, the image sets the mood before anyone reads the headline. Full-bleed media in website design works hardest for brand stories, physical products, and places, where atmosphere does part of the selling. Keeping text readable takes work, because busy images compete with headlines, crops shift across screen sizes, and large video files slow the page.",
+    "intro": "When a photo, video frame, or artwork fills the entire section background, the image sets the mood before anyone reads the headline. Full-bleed media in website design works hardest for brand stories, physical products, and places, where atmosphere does part of the selling.",
+    "introMore": "Keeping text readable takes work, because busy images compete with headlines, crops shift across screen sizes, and large video files slow the page.",
     "tipsTitle": "How to design full-bleed media sections",
     "tips": [
       {
@@ -264,7 +276,8 @@
     ]
   },
   "illustration": {
-    "intro": "Drawn artwork gives abstract products a concrete face. In website design, illustration means a distinct, one-off drawing as the focal visual: a character, an editorial scene, a hand-drawn sketch, or pixel art. It brings personality that stock imagery lacks and suits explainers and brands aiming for warmth. The usual trap is library art that could sit on any site and says nothing about the product.",
+    "intro": "Drawn artwork gives abstract products a concrete face. In website design, illustration means a distinct, one-off drawing as the focal visual: a character, an editorial scene, a hand-drawn sketch, or pixel art.",
+    "introMore": "Illustration brings personality that stock imagery lacks and suits explainers and brands aiming for warmth. The usual trap is library art that could sit on any site and says nothing about the product.",
     "tipsTitle": "How to use illustration well",
     "tips": [
       {
@@ -286,7 +299,8 @@
     ]
   },
   "3d": {
-    "intro": "Rendered objects, scenes, and isometric models give a page depth and a tactile quality. 3D website design can make abstract products such as infrastructure, security, or finance feel tangible and premium. It is also expensive to produce and easy to overdo. Heavy renders slow pages down. Shapes with no link to the product are worse, because they add weight and explain nothing.",
+    "intro": "Rendered objects, scenes, and isometric models give a page depth and a tactile quality. 3D website design can make abstract products such as infrastructure, security, or finance feel tangible and premium.",
+    "introMore": "3D is expensive to produce and easy to overdo. Heavy renders slow pages down. Shapes with no link to the product are worse, because they add weight and explain nothing.",
     "tipsTitle": "How to work with 3D renders",
     "tips": [
       {
@@ -308,7 +322,8 @@
     ]
   },
   "photography": {
-    "intro": "Real photos of people, places, and physical products build trust faster than most other visuals. Hardware, hospitality, retail, and service businesses lean on photography in website design most, because their customers want to see the real thing. Shortcuts show immediately, though. A generic stock image or a slow, oversized file undoes the credibility that good photos are supposed to create.",
+    "intro": "Real photos of people, places, and physical products build trust faster than most other visuals. Hardware, hospitality, retail, and service businesses lean on photography in website design most, because their customers want to see the real thing.",
+    "introMore": "Shortcuts show immediately. A generic stock image or a slow, oversized file undoes the credibility that good photos are supposed to create.",
     "tipsTitle": "How to choose and prepare photos",
     "tips": [
       {
@@ -330,7 +345,8 @@
     ]
   },
   "code": {
-    "intro": "For developer products, a few lines of real code often say more than a headline. A code block, terminal window, or API snippet placed in the section shows visitors how integration actually works, which is why code is a fixture of website design for APIs, SDKs, and infrastructure tools. The snippet has to be short, legible, and on brand, or the section ends up harder to trust than plain copy.",
+    "intro": "For developer products, a few lines of real code often say more than a headline. A code block, terminal window, or API snippet placed in the section shows visitors how integration actually works, which is why code is a fixture of website design for APIs, SDKs, and infrastructure tools.",
+    "introMore": "The snippet has to be short, legible, and on brand, or the section ends up harder to trust than plain copy.",
     "tipsTitle": "How to design code snippets on a website",
     "tips": [
       {
@@ -352,7 +368,8 @@
     ]
   },
   "glassmorphism": {
-    "intro": "Frosted, translucent panels with visible blur behind them are the signature of glassmorphism. The style needs something behind it for the blur to reveal, such as a gradient, a photo, or colorful artwork; on a flat background, glassmorphism website design just looks gray. The effect has real costs too. Contrast shifts across each panel, and heavy blur can make scrolling stutter on modest phones.",
+    "intro": "Frosted, translucent panels with visible blur behind them are the signature of glassmorphism. The style needs something behind it for the blur to reveal, such as a gradient, a photo, or colorful artwork; on a flat background, glassmorphism website design just looks gray.",
+    "introMore": "The effect has real costs. Contrast shifts across each panel, and heavy blur can make scrolling stutter on modest phones.",
     "tipsTitle": "How to design glassmorphism panels",
     "tips": [
       {
@@ -374,7 +391,8 @@
     ]
   },
   "pattern-background": {
-    "intro": "A faint repeating texture behind the content can make a plain section feel engineered or handmade. Pattern background website design uses grid lines, dot grids, stripes, dither fields, noise, or grain to add depth without imagery, and the technical versions are especially common on developer and infrastructure sites. The texture has to stay quiet, since a dense or high-contrast pattern competes with the text and makes the section feel busy.",
+    "intro": "A faint repeating texture behind the content can make a plain section feel engineered or handmade. Pattern background website design uses grid lines, dot grids, stripes, dither fields, noise, or grain to add depth without imagery, and the technical versions are especially common on developer and infrastructure sites.",
+    "introMore": "The texture has to stay quiet, since a dense or high-contrast pattern competes with the text and makes the section feel busy.",
     "tipsTitle": "How to design subtle pattern backgrounds",
     "tips": [
       {
@@ -396,7 +414,8 @@
     ]
   },
   "minimal": {
-    "intro": "Minimal is not the same as empty. Minimal website design strips a section to its content, with no more than two colors beyond neutrals, a lot of open space, and no decoration for its own sake. It signals confidence and suits products where clarity is the selling point. Without strong type, careful spacing, and sharp copy, the result reads as a placeholder rather than a decision.",
+    "intro": "Minimal is not the same as empty. Minimal website design strips a section to its content, with no more than two colors beyond neutrals, a lot of open space, and no decoration for its own sake.",
+    "introMore": "Minimal design signals confidence and suits products where clarity is the selling point. Without strong type, careful spacing, and sharp copy, the result reads as a placeholder rather than a decision.",
     "tipsTitle": "How to design a minimal section",
     "tips": [
       {
@@ -418,7 +437,8 @@
     ]
   },
   "serif": {
-    "intro": "A serif headline is one of the quickest ways to step away from the geometric sans that so many software sites share. Used in website design, serif type brings an editorial, literary, or premium tone, and it is usually paired with a clean sans-serif for body text and interface elements. That pairing needs care. The wrong serif at the wrong size looks dated or hard to read.",
+    "intro": "A serif headline is one of the quickest ways to step away from the geometric sans that so many software sites share. Used in website design, serif type brings an editorial, literary, or premium tone, and it is usually paired with a clean sans-serif for body text and interface elements.",
+    "introMore": "Pairing a serif with a sans-serif needs care. The wrong serif at the wrong size looks dated or hard to read.",
     "tipsTitle": "How to pair serif headlines with UI text",
     "tips": [
       {
@@ -440,7 +460,8 @@
     ]
   },
   "oversized-type": {
-    "intro": "Huge display text can carry a section on its own. Oversized type website design sets headlines so large they dominate the section or run edge to edge, with no imagery needed to make an impression. Brand statements, launches, and portfolios use it well. What it gives up is flexibility: long headlines wrap awkwardly, and scaling huge type across screen sizes is harder than it looks.",
+    "intro": "Huge display text can carry a section on its own. Oversized type website design sets headlines so large they dominate the section or run edge to edge, with no imagery needed to make an impression.",
+    "introMore": "Brand statements, launches, and portfolios use oversized type well. What it gives up is flexibility: long headlines wrap awkwardly, and scaling huge type across screen sizes is harder than it looks.",
     "tipsTitle": "How to design with oversized typography",
     "tips": [
       {
@@ -462,7 +483,8 @@
     ]
   },
   "gradient-text": {
-    "intro": "Filling a few headline words with a color blend pulls the eye straight to them. AI and developer products have made gradient text a familiar move in website design, and it can add energy to an otherwise plain layout. Used everywhere, it looks generic. Pale stops cause a quieter problem by dropping part of a word below readable contrast.",
+    "intro": "Filling a few headline words with a color blend pulls the eye straight to them. AI and developer products have made gradient text a familiar move in website design, and it can add energy to an otherwise plain layout.",
+    "introMore": "Used everywhere, gradient text looks generic. Pale stops cause a quieter problem by dropping part of a word below readable contrast.",
     "tipsTitle": "How to style gradient headline text",
     "tips": [
       {
