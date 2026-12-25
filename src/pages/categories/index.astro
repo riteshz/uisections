@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import Sponsor from '../../components/Sponsor.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import { allCategories, categories, categoryDefinitions, totals, type Category } from '../../lib/data';
 import { fit, list, withBrand } from '../../lib/seo';
@@ -55,7 +56,10 @@ const jsonld = graph(breadcrumbNode(crumbs), {
 ---
 <BaseLayout title={title} description={description} path={path} ogImage="/og/categories.jpg" ogAlt={h1} jsonld={jsonld}>
   <div class="container-wide">
-    <PageIntro crumbs={crumbs} title={h1} intro={intro} />
+    <div class="intro-row">
+      <PageIntro crumbs={crumbs} title={h1} intro={intro} />
+      <Sponsor variant="compact" />
+    </div>
 
     <ul class="cat-grid enter-solid enter-4" aria-label="Section types">
       {sorted.map((c, i) => (
@@ -64,6 +68,8 @@ const jsonld = graph(breadcrumbNode(crumbs), {
         </li>
       ))}
     </ul>
+
+    <Sponsor variant="wide" />
 
     <section class="glossary" aria-labelledby="glossary-title">
       <div class="glossary-head">

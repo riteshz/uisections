@@ -1,0 +1,186 @@
+---
+// The sponsored card. `card` sits in a masonry grid like a section card, `compact` beside or
+// under a page's intro, `wide` on its own between blocks. In the viewer, `side` fills the space
+// beside it on big screens and `bar` sits in its footer on the rest. Always labelled, and the
+// link is marked rel="sponsored".
+import Icon from './Icon.astro';
+import { sponsor } from '../lib/sponsor';
+
+interface Props {
+  variant: 'card' | 'compact' | 'wide' | 'side' | 'bar';
+  /** Which card this is in its grid, from 0. */
+  n?: number;
+}
+const { variant, n = 0 } = Astro.props;
+const inGrid = variant === 'card';
+const first = inGrid && n === 0;
+const inViewer = variant === 'side' || variant === 'bar';
+const tall = inGrid || variant === 'side';
+const Tag = inGrid ? 'li' : 'div';
+const version = sponsor && tall ? sponsor.cards[n % sponsor.cards.length] : null;
+const title = variant === 'bar' ? sponsor?.short : (version?.title ?? sponsor?.title);
+const color = version?.color ?? sponsor?.color;
+const picture = version?.picture ?? sponsor?.wide;
+/** Height over width in the grid. */
+const RATIO = 1.2;
+/** Near the top of the page: loads with it. */
+const loading = first || variant === 'compact' ? 'eager' : 'lazy';
+---
+{sponsor && picture && (
+  <Tag
+    class:list={['sponsor', `is-${variant}`, { card: inGrid, eager: first, 'is-tall': tall }]}
+    data-sponsor={inGrid ? true : undefined}
+    style={inGrid ? `--r:${RATIO};--shot-bg:${color};--sp:${color};--zoom:${version!.zoom};--i:3` : `--sp:${color}${version ? `;--zoom:${version.zoom}` : ''}`}
+  >
+    <a
+      class:list={['sp-link', 'shot', { thumb: inGrid }]}
+      href={sponsor.url}
+      target="_blank"
+      rel="sponsored noopener"
+      data-umami-event="sponsor-click"
+      data-umami-event-sponsor={sponsor.name}
+      data-umami-event-placement={first ? 'grid-top' : inGrid ? 'grid-repeat' : inViewer ? `viewer-${variant}` : variant}
+    >
+      <span class="sp-body">
+        <span class="sp-top">
+          <span class="sp-brand"><img class="sp-logo" src={sponsor.logo.src} width="28" height="28" alt="" loading={loading} decoding="async" /><span class="sp-name">{sponsor.name}</span></span>
+          <span class="sp-label">Sponsored</span>
+        </span>
+        <strong class="sp-title">{title}</strong>
+        {variant === 'wide' && <span class="sp-text">{sponsor.text}</span>}
+        <span class="sp-cta"><span class="sp-visit">Visit {sponsor.name}</span> <Icon name="arrow-right" size={15} class="go-arrow" /><span class="sr-only"> (opens in a new tab)</span></span>
+      </span>
+      {variant !== 'bar' && <span class="sp-shot"><img src={picture.src} width={picture.width} height={picture.height} alt="" loading={loading} decoding="async" /></span>}
+    </a>
+  </Tag>
+)}
+
+<style is:global>
+  .sponsor { container-type: inline-size; }
+  .sponsor .sp-link { display: flex; background: var(--sp); color: #fff; }
+  .sp-body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .sp-brand { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 0.875rem; font-weight: 600; }
+  .sponsor .sp-link .sp-logo { flex: none; box-sizing: border-box; width: 32px; height: 32px; padding: 3px; border-radius: 9px; background: #fff; }
+  .sp-label {
+    flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 8px; corner-shape: squircle;
+    background: rgb(255 255 255 / 0.95); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.01em; color: var(--ink-2);
+  }
+  .sp-title { font-weight: 620; letter-spacing: -0.025em; line-height: 1.14; text-wrap: balance; }
+  .sp-text { color: rgb(255 255 255 / 0.86); line-height: 1.5; text-wrap: pretty; }
+  .sp-cta {
+    display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 10px; corner-shape: squircle;
+    background: #fff; color: var(--ink); font-size: 0.8125rem; font-weight: 600; white-space: nowrap;
+  }
+  .sp-shot {
+    position: relative; display: block; overflow: hidden; background: #fff; border-radius: 14px 0 0 0;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 16px 40px -12px rgb(0 0 0 / 0.4);
+  }
+  .sponsor .sp-link .sp-shot img { position: absolute; top: 0; left: 0; max-width: none; height: auto; }
+
+  /* In the grid and beside the viewer: the picture takes whatever height the text leaves. */
+  .sponsor.is-tall .sp-link { display: flex; flex-direction: column; padding: 20px 20px 0; }
+  .sponsor.is-tall .sp-title { margin-top: 18px; font-size: 1.375rem; }
+  .sponsor.is-tall .sp-cta { margin-top: 14px; }
+  .sponsor.is-tall .sp-shot { flex: 1; min-height: 0; margin: 18px -20px 0 0; }
+  .sponsor.is-tall .sp-link .sp-shot img { width: var(--zoom); }
+  @container (max-width: 290px) {
+    .sponsor.is-tall .sp-title { margin-top: 14px; font-size: 1.125rem; }
+    .sponsor.is-tall .sp-cta { margin-top: 10px; }
+    .sponsor.is-tall .sp-shot { margin-top: 14px; }
+  }
+  @container (max-width: 230px) {
+    .sponsor.is-tall .sp-body { margin: -8px -8px 0; width: calc(100% + 16px); }
+    .sponsor.is-tall .sp-name { display: none; }
+    .sponsor.is-tall .sp-link .sp-logo { width: 26px; height: 26px; padding: 2px; border-radius: 7px; }
+    .sponsor.is-tall .sp-label { height: 20px; padding: 0 6px; font-size: 0.625rem; }
+    .sponsor.is-tall .sp-title { margin-top: 10px; font-size: 0.9375rem; }
+    .sponsor.is-tall .sp-cta { height: 26px; margin-top: 8px; padding: 0 8px; border-radius: 8px; font-size: 0.6875rem; }
+    .sponsor.is-tall .sp-shot { margin: 10px -20px 0 -8px; border-radius: 9px 0 0 0; }
+  }
+  /* The narrowest phones: the picture matters more than the button. */
+  @container (max-width: 160px) {
+    .sponsor.is-tall .sp-title { font-size: 0.875rem; }
+    .sponsor.is-tall .sp-cta { display: none; }
+  }
+
+  /* Beside the viewer, between its left arrow and the panel (1180px wide, centred). */
+  .sponsor.is-side, .sponsor.is-bar { opacity: 0; transition: opacity 0.2s var(--ease-out); }
+  .lb.is-shown :is(.is-side, .is-bar) { opacity: 1; }
+  .sponsor.is-side { display: none; position: absolute; top: 50%; right: calc(50% + 590px + 20px); width: clamp(170px, 50vw - 590px - 104px, 300px); translate: 0 -50%; }
+  .sponsor.is-side .sp-link { aspect-ratio: 1 / 1.25; border-radius: 20px; corner-shape: squircle; box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5); transition: translate 0.2s var(--ease-out), scale 0.16s var(--ease-out-expo); }
+  .sponsor.is-side .sp-link:active { scale: var(--press-card); }
+  @media (hover: hover) { .sponsor.is-side .sp-link:hover { translate: 0 -3px; } }
+
+  /* In the viewer's footer: one line in the free space between the tags and the pager. It gives
+     way before the tags do, and its title wraps out of sight when there is no room for it. */
+  .sponsor.is-bar { flex: 0 1000 auto; min-width: 196px; container-type: normal; }
+  .is-bar .sp-link { height: 36px; padding: 0 36px 0 6px; border-radius: var(--r-btn-sm); corner-shape: squircle; align-items: center; transition: scale 0.16s var(--ease-out-expo); }
+  .is-bar .sp-link:active { scale: var(--press-card); }
+  .is-bar .sp-body { flex: 1; flex-flow: row wrap; align-items: center; column-gap: 9px; height: 26px; overflow: hidden; }
+  .is-bar .sp-top { display: contents; }
+  .is-bar .sp-brand { flex: none; gap: 8px; height: 26px; font-size: 0.8125rem; }
+  .sponsor.is-bar .sp-link .sp-logo { width: 24px; height: 24px; padding: 2px; border-radius: 7px; }
+  .is-bar .sp-label { height: 20px; padding: 0 6px; border-radius: 6px; font-size: 0.625rem; }
+  .is-bar .sp-title { height: 26px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; line-height: 26px; white-space: nowrap; }
+  .is-bar .sp-cta { position: absolute; top: 0; right: 12px; height: 100%; padding: 0; background: none; color: #fff; }
+  .is-bar .sp-visit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (min-width: 1720px) {
+    .sponsor.is-side { display: block; }
+    .sponsor.is-bar { display: none; }
+  }
+  /* Its own row once the footer gets tight; on phones the footer already stacks. */
+  @media (min-width: 721px) and (max-width: 960px) {
+    .lb-foot { flex-wrap: wrap; }
+    .sponsor.is-bar { order: -1; flex: 1 0 100%; }
+  }
+  @media (max-width: 720px) {
+    .sponsor.is-bar { order: -1; flex: none; }
+    .is-bar .sp-link { height: 44px; padding-left: 10px; }
+  }
+
+  /* Outside the grid: text beside the picture. */
+  :is(.is-compact, .is-wide) .sp-link { border-radius: 20px; corner-shape: squircle; transition: scale 0.16s var(--ease-out-expo); }
+  :is(.is-compact, .is-wide) .sp-link:active { scale: var(--press-card); }
+
+  /* By the intro: a slim row on phones, a small card from there up. */
+  .is-compact .sp-body { flex: 1; padding: 14px 0 14px 14px; }
+  .is-compact .sp-top { justify-content: flex-start; }
+  .is-compact .sp-title { margin-top: 10px; font-size: 1rem; }
+  .is-compact .sp-cta { display: none; }
+  .is-compact .sp-shot { flex: none; width: 34%; margin: 14px 0 0 14px; }
+  .sponsor.is-compact .sp-link .sp-shot img { width: 520px; }
+  @container (min-width: 400px) {
+    .is-compact .sp-body { padding: 18px 0 18px 18px; }
+    .is-compact .sp-title { margin-top: 14px; font-size: 1.1875rem; }
+    .is-compact .sp-cta { display: inline-flex; margin-top: 14px; }
+    .is-compact .sp-shot { width: 44%; margin: 18px 0 0 18px; }
+    .sponsor.is-compact .sp-link .sp-shot img { width: 700px; }
+  }
+  .intro-row { margin-bottom: 32px; }
+  .intro-row .page-intro { padding-bottom: 24px; }
+  @media (min-width: 1000px) {
+    .intro-row { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 48px; align-items: end; margin-bottom: 48px; }
+    .intro-row .page-intro { padding-bottom: 0; }
+  }
+
+  .sponsor.is-wide { margin-top: clamp(56px, 2.5rem + 3vw, 96px); }
+  .is-wide .sp-link { flex-direction: column; }
+  .is-wide .sp-body { padding: 20px 20px 0; }
+  .is-wide .sp-title { margin-top: 18px; font-size: 1.375rem; }
+  .is-wide .sp-text { margin-top: 8px; font-size: 0.9375rem; }
+  .is-wide .sp-cta { margin-top: 16px; }
+  .is-wide .sp-shot { height: 170px; margin: 20px 0 0 20px; }
+  .sponsor.is-wide .sp-link .sp-shot img { width: 760px; }
+  @container (min-width: 700px) {
+    .is-wide .sp-link { flex-direction: row; }
+    .is-wide .sp-body { flex: 1 1 42%; padding: 28px; }
+    .is-wide .sp-top { justify-content: flex-start; gap: 12px; }
+    .is-wide .sp-title { margin-top: 22px; font-size: 1.625rem; }
+    .is-wide .sp-text { max-width: 44ch; margin-bottom: 18px; }
+    .is-wide .sp-cta { margin-top: auto; }
+    .is-wide .sp-shot { flex: 1 1 58%; height: auto; min-height: 236px; margin: 28px 0 0; }
+    .sponsor.is-wide .sp-link .sp-shot img { width: max(100%, 800px); }
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import SectionCard from './SectionCard.astro';
+import Sponsor from './Sponsor.astro';
+import { sponsorSlot } from '../scripts/sponsor-slot';
 import type { Section } from '../lib/data';
 
 interface Props {
@@ -14,9 +16,17 @@ interface Props {
 
 // The first row is fetched at high priority: in a masonry row the tallest card is often the LCP.
 const { items, id, eagerCount = 8, priorityCount = 4, label } = Astro.props;
+// Sponsored cards by the section card they follow.
+const sponsors = new Map<number, number>();
+for (let n = 0, at = sponsorSlot(0, items.length); at !== null; at = sponsorSlot(++n, items.length)) sponsors.set(at - 1, n);
 ---
 <ol class="section-grid" id={id} data-grid data-masonry role="list" aria-label={label}>
-  {items.map((s, i) => <SectionCard s={s} index={i} eager={i < eagerCount} priority={i < priorityCount} />)}
+  {items.map((s, i) => (
+    <>
+      <SectionCard s={s} index={i} eager={i < eagerCount} priority={i < priorityCount} />
+      {sponsors.has(i) && <Sponsor variant="card" n={sponsors.get(i)} />}
+    </>
+  ))}
 </ol>
 <script is:inline>window.uiMasonry && window.uiMasonry(document.currentScript.previousElementSibling);</script>
 <p class="grid-empty t-meta" data-grid-empty hidden>No sections match this filter yet.</p>

@@ -82,6 +82,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
 
 <script>
   import { FACETS, cardElement, loadExplore, matcher, readSelection, relayout, selectionParams, selectionSize, type Facet, type Record_ } from '../scripts/explore-client';
+  import { placeSponsors } from '../scripts/sponsor-slot';
 
   const PAGE = 60;
   const grid = document.getElementById('explore');
@@ -91,7 +92,8 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
   if (grid && more && active) {
     const chips = active.querySelector<HTMLElement>('[data-active-chips]')!;
     const count = active.querySelector<HTMLElement>('[data-active-count]')!;
-    const staticCards = [...grid.children];
+    const sponsors = [...grid.querySelectorAll<HTMLElement>('[data-sponsor]')];
+    const staticCards = [...grid.querySelectorAll(':scope > li:not([data-sponsor])')]; // section cards only: `shown` counts them
     let list: Record_[] | null = null; // filtered results, or null for the full feed
     let shown = staticCards.length;
     let applied = ''; // the query the grid currently shows
@@ -105,6 +107,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
       if (!selectionSize(sel)) {
         if (list) {
           grid!.replaceChildren(...staticCards);
+          placeSponsors(grid!, sponsors);
           shown = staticCards.length;
           list = null;
           relayout(grid);
@@ -126,6 +129,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
       const types = new Map(data.facets.type.map((t) => [t.id, t.label]));
       list = data.sections.filter(matcher(data, sel));
       grid!.replaceChildren(...list.slice(0, PAGE).map((r) => cardElement(data, r, types)));
+      placeSponsors(grid!, sponsors);
       shown = Math.min(PAGE, list.length);
       relayout(grid);
       more!.hidden = shown >= list.length;
@@ -183,6 +187,7 @@ const jsonld = graph(websiteNode(), organizationNode(), collectionNode({ path: '
       const source = list ?? data.sections;
       const next = source.slice(shown, shown + PAGE).map((r) => cardElement(data, r, types));
       grid.append(...next);
+      placeSponsors(grid, sponsors);
       shown += next.length;
       relayout(grid);
       more.hidden = shown >= source.length;

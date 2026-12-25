@@ -38,6 +38,7 @@ const { options, total, attr, param, target, noun = 'sections', label } = Astro.
 
 <script>
   import { edgeFade } from '../scripts/edge-fade';
+  import { placeSponsors } from '../scripts/sponsor-slot';
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -49,7 +50,8 @@ const { options, total, attr, param, target, noun = 'sections', label } = Astro.
     const noun = bar.dataset.noun ?? 'sections';
     const status = bar.querySelector<HTMLElement>('[data-status]')!;
     const chips = [...bar.querySelectorAll<HTMLButtonElement>('button[data-value]')];
-    const cards = [...grid.querySelectorAll<HTMLElement>(':scope > li')];
+    const cards = [...grid.querySelectorAll<HTMLElement>(':scope > li:not([data-sponsor])')];
+    const sponsors = [...grid.querySelectorAll<HTMLElement>(':scope > [data-sponsor]')];
     const empty = grid.nextElementSibling?.matches('[data-grid-empty]') ? (grid.nextElementSibling as HTMLElement) : null;
     const row = bar.querySelector<HTMLElement>('[data-chip-row]');
     if (row) edgeFade(row);
@@ -63,6 +65,7 @@ const { options, total, attr, param, target, noun = 'sections', label } = Astro.
         card.hidden = !match;
         if (match) shown++;
       }
+      placeSponsors(grid, sponsors);
       for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.value === value));
       status.textContent = `${shown} ${noun}`;
       if (empty) empty.hidden = shown > 0;

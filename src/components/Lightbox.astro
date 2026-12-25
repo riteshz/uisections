@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Sponsor from './Sponsor.astro';
 import { allCategories, tags } from '../lib/data';
 
 // Labels + URLs the viewer needs to render chips for any card on the page
@@ -52,6 +53,7 @@ const taxonomy = {
 
     <div class="lb-foot">
       <ul class="lb-tags" data-lb-tags aria-label="Section type and styles"></ul>
+      <Sponsor variant="bar" />
       <div class="lb-nav">
         <a class="lb-more" href="/companies/" data-lb-company hidden><span data-lb-more-label>More from this company</span><Icon name="arrow-right" size={15} class="go-arrow" /></a>
         <div class="lb-pager">
@@ -65,6 +67,7 @@ const taxonomy = {
 
   <button type="button" class="lb-arrow prev" data-lb-prev aria-label="Previous section" tabindex="-1"><Icon name="arrow-left" size={20} /></button>
   <button type="button" class="lb-arrow next" data-lb-next aria-label="Next section" tabindex="-1"><Icon name="arrow-right" size={20} /></button>
+  <Sponsor variant="side" />
 </dialog>
 <script type="application/json" id="ui-taxonomy" set:html={JSON.stringify(taxonomy)} />
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import Sponsor from '../../components/Sponsor.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { distinctCovers, FACETS, pagedTags, tagDefinitions, totals, type Tag } from '../../lib/data';
@@ -63,7 +64,10 @@ const jsonld = graph(breadcrumbNode(crumbs), {
 ---
 <BaseLayout title={title} description={description} path={path} ogImage="/og/tags.jpg" ogAlt={h1} jsonld={jsonld}>
   <div class="container-wide">
-    <PageIntro crumbs={crumbs} title={h1} intro={intro} />
+    <div class="intro-row">
+      <PageIntro crumbs={crumbs} title={h1} intro={intro} />
+      <Sponsor variant="compact" />
+    </div>
 
     <div class="facets enter-solid enter-4">
       {groups.map((g) => (
@@ -81,6 +85,7 @@ const jsonld = graph(breadcrumbNode(crumbs), {
       ))}
       {groups.length === 0 && <p class="t-meta">Styles are being reviewed. Check back soon, or browse by <a href="/categories/">section type</a>.</p>}
     </div>
+    <Sponsor variant="wide" />
   </div>
 </BaseLayout>
 
