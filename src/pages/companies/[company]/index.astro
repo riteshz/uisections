@@ -3,7 +3,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import CompanySectionGrid from '../../../components/CompanySectionGrid.astro';
 import SectionHeading from '../../../components/SectionHeading.astro';
-import Sponsor from '../../../components/Sponsor.astro';
 import CompanyCard from '../../../components/CompanyCard.astro';
 import Icon from '../../../components/Icon.astro';
 import { companies, getCategory, getIndustry, getSections, getTag, similarCompanies, type Category, type Company, type Industry, type Tag } from '../../../lib/data';
@@ -117,8 +116,6 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path, name: seo.h1
           )}
         </dl>
       </aside>
-
-      <Sponsor variant="compact" />
     </div>
 
     <section class="sections" aria-labelledby="sections-title">
@@ -128,9 +125,6 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path, name: seo.h1
       </div>
       <CompanySectionGrid items={items} />
     </section>
-
-    {/* Long pages only: on a short one the card by the intro is still close. */}
-    {items.length > 10 && <Sponsor variant="wide" />}
 
     {similar.length > 0 && (
       <section class="below" aria-labelledby="similar-title">
@@ -151,9 +145,8 @@ const jsonld = graph(breadcrumbNode(crumbs), collectionNode({ path, name: seo.h1
     padding-bottom: 48px;
   }
   @media (min-width: 1000px) {
-    .co-head { grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; padding-bottom: 56px; }
-    .facts { grid-column: 2; grid-row: 1 / 3; margin-top: 56px; }
-    .co-head :global(.sponsor) { align-self: end; max-width: 520px; margin-top: 24px; }
+    .co-head { grid-template-columns: minmax(0, 1fr) 380px; padding-bottom: 56px; }
+    .facts { margin-top: 56px; }
     .co-head :global(.page-intro) { padding-bottom: 0; }
   }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
